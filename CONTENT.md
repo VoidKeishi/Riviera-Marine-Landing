@@ -25,15 +25,15 @@ Registration: Registration No. 201928134Z
 ```
 
 ### Key Stats (Home stat strip — reusable)
-> On the live site these render as animated counters but the values are JS placeholders ("0+"). **Real figures are TBC — client to provide.**
+> **Confirmed** from the client's screenshot of the live site (`stats.png`). Live layout is a **3×2 grid**: 5 stat cards (label top-left, large number bottom-right, hairline, unit bottom-right) + 1 photo tile captioned *"Mobilisation Project OWF Yulin, Taiwan, 2024"*.
 
-| Stat label | Value | Source |
+| Stat label | Value | Unit |
 |---|---|---|
-| Combined experience | `[TBC]`+ years | Home stat strip |
-| Loaded, lashed & delivered | `[TBC]`+ containers | Home stat strip |
-| Satisfied clients | `[TBC]`+ | Home stat strip |
-| Projects mobilised successfully (EPCI) | `[TBC]`+ | Home stat strip (live label reads "ECPI" — likely typo for EPCI) |
-| Response time | < `[TBC]` hours | Home stat strip |
+| Combined experience of | 50+ | years |
+| Loaded, lashed & delivered | 140+ | containers |
+| Satisfied | 100+ | clients |
+| Mobilised successfully | 25+ | ECPI projects — **kept verbatim** per user decision (live spelling; not corrected to "EPCI") |
+| Response time of | < 12 | hours |
 
 ---
 
@@ -47,8 +47,8 @@ Registration: Registration No. 201928134Z
 
 ### Section 2: Impact / Stats strip
 - **Headline**: "Transforming Energy: Our Impact Through Innovative Solutions and Proven Results"
-- **Layout**: Row of 5 animated stat counters (values TBC — see Key Stats table above).
-- **Source**: riviera-marine.com — Home
+- **Layout**: 3×2 grid — 5 animated `StatCard` counters + 1 photo tile ("Mobilisation Project OWF Yulin, Taiwan, 2024", real photo at `public/images/stats-mobilisation.jpg`). Values confirmed — see Key Stats table above.
+- **Source**: riviera-marine.com — Home + client screenshot `stats.png`
 
 ### Section 3: About Us intro (light bg)
 - **Headline**: "About Us"

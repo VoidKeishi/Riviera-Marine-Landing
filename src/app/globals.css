@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ============================================
+   Riviera Marine — CSS Custom Properties
+   Source: DESIGN_GUIDELINE.md ("more white, less blue")
+   ============================================ */
+
+:root {
+  /* --- Primary Brand --- */
+  --color-blue: #130390; /* sampled from the live-site logo PNG — confirm exact hex with client */
+  --color-blue-mid: #2313B8;
+  --color-blue-light: #1994E1;
+
+  /* --- Accent --- */
+  --color-cyan: #21BCEE;
+  --color-accent-start: #116BF8;
+  --color-star: #FACC15; /* Client Feedback rating stars */
+
+  /* --- Neutrals --- */
+  --color-white: #FFFFFF;
+  --color-off-white: #F7F8FC;
+  --color-grey-100: #F3F4F6;
+  --color-grey-200: #E5E7EB;
+  --color-grey-300: #DCE3E8;
+  --color-grey-500: #878EA0;
+  --color-ink: #0F172A;
+
+  /* --- Semantic --- */
+  --color-text-primary: #0F172A;
+  --color-text-body: #334155;
+  --color-text-muted: #878EA0;
+  --color-text-on-dark: #FFFFFF;
+  --color-text-on-dark-muted: #DCE3E8;
+
+  /* --- Motion (from DESIGN_GUIDELINE.md) --- */
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-lift: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-smooth: 700ms;
+  --duration-slow: 1000ms;
+}
+
+/* ============================================
+   Tailwind v4 Theme Extension
+   ============================================ */
+
+@theme inline {
+  /* --- Font families (from next/font CSS variables) --- */
+  --font-display: var(--font-merriweather);
+  --font-sans: var(--font-manrope);
+  /* --- Brand colors mapped to Tailwind --- */
+  --color-blue: var(--color-blue);
+  --color-blue-mid: var(--color-blue-mid);
+  --color-blue-light: var(--color-blue-light);
+  --color-cyan: var(--color-cyan);
+  --color-star: var(--color-star);
+  --color-ink: var(--color-ink);
+  --color-off-white: var(--color-off-white);
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+@layer base {
+  body {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    color: var(--color-text-body);
+    background: var(--color-white);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-primary);
+  }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+/* Brand gradient — reserved for primary CTAs, never section fields */
+.brand-gradient {
+  background: linear-gradient(135deg, #116BF8 0%, #1994E1 40%, #1DABE7 70%, #21BCEE 100%);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(90deg, #116BF8, #1994E1, #21BCEE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scroll-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Marquee track — pair with a doubled item list in a `flex w-max` track.
+   Speed is tunable per instance via --marquee-duration. */
+.animate-scroll-x {
+  animation: scroll-x var(--marquee-duration, 40s) linear infinite;
+}
+
+.animate-scroll-x:hover,
+.animate-scroll-x:focus-within {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,27 +1,36 @@
 # TODO
 
-## Design & build
-- [] Theme: **more white, less blue** — modern, clean. Demote blue from full-bleed section fields to a refined accent; white/off-white dominant. (See `DESIGN_GUIDELINE.md`)
-- [] Confirm the **Marine brand blue** hex from the logo (`DESIGN_GUIDELINE.md` uses Energy's `#052698` as a placeholder accent).
-- [] Client Feedback section: **auto-rolling carousel** like Energy's customer/partner strip (`.animate-scroll-x` marquee, pause-on-hover). **YELLOW stars `#FACC15`** — the current site uses black stars (ref `image.png`). Cards: quote + name + role + optional company logo (e.g. "JT OFFSHORE"). Star SVG is net-new.
-- [] Case Studies: replicate Energy's **interactive map** feature (`ProjectExplorer` / Leaflet). 3 studies with coordinates (Thailand offshore, Singapore offshore, Singapore shipyard) — **refine the indicative coordinates** in `CONTENT.md`.
+## Pages (full builds — homepage patterns are ready to reuse)
+- [] **About Us** — company story + brand promise + Global Reach map (Singapore HQ + Paris). Team/values content **TBC — client to provide**. Stub exists.
+- [] **Our Services** — 3 service sections with verbatim copy from `CONTENT.md` + shared feedback carousel. Stub exists.
+- [] **Case Studies** — replicate Energy's **interactive map** (`ProjectExplorer` / Leaflet). Install `leaflet@^1.9.4`, `react-leaflet@^5.0.0`, `@types/leaflet@^1.9.21` in that session. **Refine the indicative coordinates** in `CONTENT.md`. Stub exists.
+- [] **Safe Glo** — full product page in the black / metallic-gold / white palette. **Confirm exact gold hex** (currently `#C29A45`) from a brand asset. Decide if the EcoGuard sub-page is in scope. Styled stub exists.
+- [] **Contact** — full page with form (mock submit first; then wire Formspree / Resend). Stub with office info exists.
 
-## Pages
-- [] **About Us** — net-new page: company story + brand promise + Global Reach map (Singapore HQ + Paris). Team/values content **TBC — client to provide**.
-- [] **Safe Glo** — net-new product page in the **black / metallic-gold / white** palette + project layout. **Confirm exact gold hex** (`~#C29A45`) from a brand asset. Decide if the EcoGuard sub-page is in scope.
-- [] **Our Services** — single page, 3 service sections (verbatim copy in `CONTENT.md`).
+## Client follow-ups
+- [] **Confirm brand blue** — `#130390` was sampled from the live-site logo PNG; get the official hex from a brand asset.
+- [] **"ECPI projects"** stat label kept verbatim from the live site (user decision); mention to client that the industry term is "EPCI" in case they want it corrected.
+- [] Higher-res **logo asset** (current `public/logo.png` is 193×58, recovered from the Wix site — fine at header size, too small for OG images).
+- [] Confirm testimonial grammar stays verbatim (e.g. "more than 50% increased in social media followings").
 
-## Content gaps (client to provide)
-- [] **Homepage stat figures** — real numbers TBC (currently JS placeholders "0+"): combined experience (years), containers loaded/lashed/delivered, satisfied clients, EPCI projects mobilised, response time (hours).
-- [] Hero / section **imagery** (marine / energy / offshore).
-
-## Infrastructure (separate session)
-- [] Scaffold the Next.js app by mirroring the Energy stack (Next 16 App Router, Tailwind v4, Leaflet + react-leaflet).
-- [] Contact form — wire a real service (Formspree / Resend); currently a mock.
+## Infrastructure
+- [] Contact form — wire a real service (Formspree / Resend).
+- [] Favicon + OG image (blocked on logo asset).
+- [] robots.ts + sitemap.ts (add once all routes have real content).
 
 ---
 
 # DONE
+
+## Scaffold + homepage session (2026-07-14)
+- [x] Scaffolded Next.js 16 App Router + Tailwind v4 app mirroring `../Riviera-Energy-Landing` (dropped Energy's unused deps; Leaflet deferred to the case-studies session). Git repo initialised.
+- [x] `globals.css` token system — white-dominant theme, `--color-blue #130390` (sampled from logo), `#FACC15` stars, motion tokens, `.brand-gradient*`, `.animate-scroll-x` marquee with tunable `--marquee-duration`.
+- [x] Global elements: layout (Merriweather/Manrope fonts, metadata, JSON-LD), flat-nav header with white mobile drawer + active-link state, blue footer.
+- [x] **Homepage** — all 8 sections: light split hero, stats grid (real values from `stats.png` + real OWF Yulin photo), About intro, services preview, "Why Riviera Marine" accent band, case-studies preview, **auto-rolling Client Feedback carousel with yellow stars** (55s marquee, pause-on-hover, reduced-motion grid fallback), CTA band.
+- [x] Stub pages for `/about`, `/our-services`, `/case-studies`, `/safe-glo` (black/gold), `/contact` (office info) + styled 404.
+- [x] Imagery recovered from the live site's Wix media: hero photo, OWF Yulin stats photo, spare project photo, **Riviera Marine logo**, **JT Offshore logo** (used in the testimonial card).
+- [x] Homepage stat figures confirmed via client screenshot (50+ / 140+ / 100+ / 25+ ECPI / < 12). "ECPI" kept verbatim (user decision).
+- [x] Verified: `npm run build` (7 static routes) + `npm run lint` clean; desktop/mobile/reduced-motion screenshots eyeballed.
 
 ## Documentation setup session
 - [x] Read the current site (riviera-marine.com) and extract all page copy **verbatim** (Home, Our Services, Case Studies, Contact) → `CONTENT.md`.

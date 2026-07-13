@@ -6,7 +6,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Corporate landing page for **Riviera Marine Solutions** — a niche advisory and sourcing house specialising in the Energy / Oil & Gas sector, headquartered in Singapore with a presence across Asia and Europe (Singapore + Paris, France). This is a **redesign** of the current site (https://www.riviera-marine.com/): the existing content is kept, but restyled to match the sister project **Riviera Energy** (`../Riviera-Energy-Landing`), which the client approved. The site is for **corporate credibility and service showcase**, not direct sales — modern, clean, confident.
 
-> **Status: documentation only.** This repository currently contains the planning docs (`CLAUDE.md`, `CONTENT.md`, `DESIGN_GUIDELINE.md`, `CMS_PLAN.md`, `TODO.md`). No application code has been scaffolded yet — the Tech Stack, Commands, and Architecture below describe the **intended** build, which mirrors `../Riviera-Energy-Landing`.
+> **Status: scaffolded — homepage complete.** The Next.js app is scaffolded (mirroring `../Riviera-Energy-Landing`) with the full homepage, global elements (header/footer/tokens), and minimal stub pages for `/about`, `/our-services`, `/case-studies`, `/safe-glo`, `/contact`. Full builds of those five pages are pending.
+
+## Content Source Rule (IMPORTANT)
+
+**Every piece of content must be based on https://www.riviera-marine.com/.** All content already exists on the live site. When content is needed and not already captured in `CONTENT.md`:
+1. **Ask the user** (preferred), or
+2. Fetch/screenshot the live site and extract it.
+
+Never invent copy. Verbatim quirks are kept deliberately (e.g. the stat label "ECPI projects" — the user chose to keep the live site's spelling rather than correct it to "EPCI").
 
 ## Tech Stack
 
@@ -122,6 +130,7 @@ Nav: Home | About Us | Our Services | Case Studies | Safe Glo | Contact
 ## Brand Quick Reference
 
 - **Theme**: More white, less blue — modern, clean. White/off-white dominant; refined blue accent (not full-bleed fields); **yellow `#FACC15`** feedback stars
+- **Brand blue**: `#130390` — sampled from the live-site logo PNG (`public/logo.png`); confirm exact hex with client. All usage flows through `--color-blue` in `globals.css`
 - **Brand promise**: "Reliability, Reactivity, and Responsiveness."
 - **Hero tagline**: "Your Gateway to the Energy Industry"
 - **Safe Glo sub-palette** (scoped to `/safe-glo`): Near-black `#0D0D0D` + metallic gold `~#C29A45` + white
@@ -137,7 +146,8 @@ Nav: Home | About Us | Our Services | Case Studies | Safe Glo | Contact
 
 ## Implementation Notes
 
-- **Homepage stats** are placeholders on the live site ("0+") — real figures are TBC from the client
+- **Homepage stats** are confirmed (from client screenshot `stats.png`): 50+ years, 140+ containers, 100+ clients, 25+ ECPI projects (sic), < 12 hours — rendered as a 3×2 grid of 5 `StatCard`s + 1 photo tile (OWF Yulin, Taiwan 2024 — the real photo, downloaded from the live site)
+- **Imagery** comes from the live site's own Wix media (hero, stats tile, spare project photo in `public/images/`) — not stock; `public/logo.png` and `public/images/jt-offshore.png` were also recovered from the live site
 - **About Us** team/values content is not yet provided — build a lean page (company story + brand promise + global reach) and expand once the client supplies content
 - **Safe Glo** exact gold hex to confirm from a brand asset before build
 - **Case Studies map** — reuse Energy's `ProjectExplorer`/`CaseStudyMapInner` pattern; 3 studies with coordinates (Thailand offshore, Singapore offshore, Singapore shipyard)
