@@ -13,9 +13,9 @@ interface SectionWrapperProps {
 const bgStyles: Record<SectionBackground, string> = {
   white: 'bg-white',
   'off-white': 'bg-[var(--color-off-white)]',
-  // Light blue tint — the one accent band per page; ink text stays readable
-  accent: 'bg-[linear-gradient(180deg,#F4F7FF_0%,#EAF0FB_100%)]',
-  dark: 'bg-[var(--color-blue)] text-white',
+  // Ice→mist tint — the one accent band per page; ink text stays readable
+  accent: 'bg-[linear-gradient(180deg,#F2F3FE_0%,#E7EAFB_100%)]',
+  dark: 'bg-[var(--color-blue-deep)] text-white',
 };
 
 export function SectionWrapper({

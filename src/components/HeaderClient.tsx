@@ -59,7 +59,7 @@ export function HeaderClient() {
       {/* Skip to content */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-[var(--color-cyan)] focus:px-4 focus:py-2 focus:text-white focus:text-sm focus:font-semibold focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-[var(--color-blue-royal)] focus:px-4 focus:py-2 focus:text-white focus:text-sm focus:font-semibold focus:outline-none"
       >
         Skip to content
       </a>
@@ -91,7 +91,7 @@ export function HeaderClient() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? 'page' : undefined}
-                className={`text-sm font-sans font-medium transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-blue)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] focus-visible:ring-offset-2 rounded-sm ${
+                className={`text-sm font-sans font-medium transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-blue)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)] focus-visible:ring-offset-2 rounded-sm ${
                   isActive(link.href)
                     ? 'text-[var(--color-blue)] font-semibold'
                     : 'text-[var(--color-text-body)]'
@@ -106,7 +106,7 @@ export function HeaderClient() {
           <div className="hidden lg:block">
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-sans font-semibold text-white brand-gradient shadow-[0_4px_14px_-3px_rgba(17,107,248,0.4)] transition-all duration-[var(--duration-base)] hover:shadow-[0_6px_20px_-3px_rgba(17,107,248,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] focus-visible:ring-offset-2"
+              className="inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-sans font-semibold text-white bg-[var(--color-blue)] shadow-[0_4px_14px_-3px_rgba(19,3,144,0.35)] transition-all duration-[var(--duration-base)] hover:bg-[var(--color-blue-mid)] hover:shadow-[0_6px_20px_-3px_rgba(19,3,144,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)] focus-visible:ring-offset-2"
             >
               Contact Us
             </Link>
@@ -114,7 +114,7 @@ export function HeaderClient() {
 
           {/* Mobile hamburger */}
           <button
-            className="lg:hidden p-2 text-[var(--color-text-body)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] rounded-sm"
+            className="lg:hidden p-2 text-[var(--color-text-body)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)] rounded-sm"
             onClick={() => setIsOpen(true)}
             aria-label="Open menu"
             aria-expanded={isOpen}
@@ -163,7 +163,7 @@ export function HeaderClient() {
             />
             <button
               onClick={closeDrawer}
-              className="p-2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors duration-[var(--duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] rounded-sm"
+              className="p-2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors duration-[var(--duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)] rounded-sm"
               aria-label="Close menu"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -199,7 +199,7 @@ export function HeaderClient() {
               <Link
                 href="/contact"
                 onClick={closeDrawer}
-                className="flex items-center justify-center w-full rounded-lg px-6 py-3.5 text-sm font-sans font-semibold text-white brand-gradient shadow-[0_4px_14px_-3px_rgba(17,107,248,0.4)]"
+                className="flex items-center justify-center w-full rounded-lg px-6 py-3.5 text-sm font-sans font-semibold text-white bg-[var(--color-blue)] shadow-[0_4px_14px_-3px_rgba(19,3,144,0.35)]"
               >
                 Contact Us
               </Link>

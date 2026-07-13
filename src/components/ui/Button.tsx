@@ -16,9 +16,9 @@ type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary: [
-    'brand-gradient text-white font-semibold',
-    'shadow-[0_4px_14px_-3px_rgba(17,107,248,0.4)]',
-    'hover:shadow-[0_6px_20px_-3px_rgba(17,107,248,0.5)]',
+    'bg-[var(--color-blue)] text-white font-semibold',
+    'shadow-[0_4px_14px_-3px_rgba(19,3,144,0.35)]',
+    'hover:bg-[var(--color-blue-mid)] hover:shadow-[0_6px_20px_-3px_rgba(19,3,144,0.45)]',
     'active:scale-[0.98]',
   ].join(' '),
   secondary: [
@@ -36,7 +36,7 @@ const baseStyles = [
   'rounded-lg px-8 py-3.5',
   'text-sm font-sans font-semibold',
   'transition-all duration-[var(--duration-base)]',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] focus-visible:ring-offset-2',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)] focus-visible:ring-offset-2',
 ].join(' ');
 
 export function Button({ variant = 'primary', className = '', children, ...props }: ButtonProps) {

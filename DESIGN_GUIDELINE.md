@@ -17,40 +17,43 @@ Fonts are loaded via `next/font/google` in `layout.tsx` and injected as CSS vari
 
 ---
 
-## Colors
+## Colors — "Ultramarine & Ice"
 
-> **Direction: more white, less blue.** Energy used indigo `#052698` as a full-bleed dark field (hero, footer, dark sections, CTA). Marine flips this: **white/off-white is the dominant surface**, and blue is demoted to a **refined accent** — headings, links, small accents, and the footer — not full-bleed section backgrounds. Yellow is added for feedback stars.
+> **Direction: more white, less blue — and deliberately NOT Energy's blues.** The whole blue family derives from the Marine logo's own hue (`#130390`, deep ultramarine, ~247°). There is **no cyan and no azure anywhere** — those are Riviera Energy's colors, and the client asked for clear separation. White stays dominant, layered in several cool shades; blue appears as a refined accent (headings, links, CTAs) plus the footer. Yellow is kept for feedback stars.
 
-### Brand palette
+### Blues (one family, from the logo)
 
-| Name | Hex | Role | Usage |
+| Name | Hex | Token | Usage |
 |---|---|---|---|
-| **White** | `#FFFFFF` | Dominant canvas | Primary page background — most sections |
-| **Off-white** | `#F7F8FC` | Light rhythm | Alternating light sections (`<SectionWrapper background="off-white">`) |
-| **Brand Blue** | `#052698` *(confirm from Marine logo)* | Accent / authority | Headings, links, small accents, footer — **not** full-bleed section fields |
-| **Blue Light** | `#1994E1` | Interactivity | Primary CTA / gradient accent — desaturated vs Energy, used sparingly |
-| **Cyan** | `#21BCEE` | Interactive accent | Links, section labels, icon accents — used sparingly |
-| **Feedback Yellow** | `#FACC15` | Rating stars | Client Feedback star ratings (brief requirement — the current site uses black stars) |
+| **Ink Indigo** | `#0B0733` | `--color-blue-deep` | Footer + dark surfaces — near-black with a blue cast |
+| **Brand Ultramarine** | `#130390` *(sampled from logo — confirm with client)* | `--color-blue` | Primary CTA fill, headings accent, secondary-button border/text, inline highlights |
+| **Blue Mid** | `#2313B8` | `--color-blue-mid` | Hover state for solid CTAs |
+| **Royal** | `#3223D6` | `--color-blue-royal` | Interactive text: eyebrows, "Learn More" links, icons, focus rings (~8.9:1 on white — AA/AAA) |
+| **Periwinkle** | `#8E96F3` | `--color-periwinkle` | **Decorative only** — glows, on-dark link hovers. Never text on white (contrast too low) |
+| **Feedback Yellow** | `#FACC15` | `--color-star` | Client Feedback star ratings (brief requirement — the live site uses black stars) |
 
-### Neutrals
+### Whites (layered, cool)
+
+| Name | Hex | Token | Usage |
+|---|---|---|---|
+| White | `#FFFFFF` | `--color-white` | Dominant canvas — most sections |
+| Snow | `#FAFBFF` | `--color-snow` | Barely-there cool white — available for cards/surfaces |
+| Ice | `#F1F3FC` | `--color-off-white` | Alternating sections (`<SectionWrapper background="off-white">`) |
+| Mist | `#E7EAFB` | `--color-mist` | Bottom stop of the one accent band per page |
+
+### Neutrals (cooled toward the blue family)
 
 | Name | Hex | Usage |
 |---|---|---|
-| White | `#FFFFFF` | Page background, text on dark |
-| Off-white | `#F7F8FC` | Alternating section backgrounds |
-| Grey 100 | `#F3F4F6` | Card borders, subtle backgrounds |
-| Grey 300 | `#DCE3E8` | Dividers, muted text on dark |
-| Grey 500 | `#878EA0` | Muted body text, secondary labels |
+| Grey 100 | `#ECEFF9` | Card borders, hairlines, subtle backgrounds |
+| Grey 300 | `#D9DEF0` | Dividers |
+| Grey 500 | `#818BA6` | Muted body text, secondary labels |
+| On-dark muted | `#C9CEEA` | Muted text on the ink-indigo footer (~11:1) |
 | Ink | `#0F172A` | Primary text, headings (softer than pure black) |
 
-### Gradient utilities
+### Gradients — retired for buttons
 
-| Class | Effect |
-|---|---|
-| `.brand-gradient` | Subtle blue accent gradient (135deg) — **primary buttons only**, not section fields |
-| `.brand-gradient-text` | Gradient clipped to text — occasional emphasis on light bg |
-
-> Keep gradient usage **minimal** — the white-dominant theme reads cleaner with flat fills and one accent gradient reserved for the primary CTA.
+Gradient button fills were **Riviera Energy's signature and are retired here** — primary CTAs are solid `--color-blue` with a `--color-blue-mid` hover and a brand-tinted shadow (`rgba(19,3,144,…)`). The only gradient left is `.brand-gradient-text`, a quiet two-stop in-family sweep (`#130390 → #4133E0`) for occasional hero emphasis.
 
 ### Inline highlighting
 
@@ -109,7 +112,7 @@ Polymorphic — renders `<Link>` when `href` is provided, `<button>` otherwise.
 
 | Variant | Appearance | Where used |
 |---|---|---|
-| `primary` | Blue accent (flat or `.brand-gradient`), white text | Main CTAs ("Contact Us", "Our Services") |
+| `primary` | Solid ultramarine fill (`--color-blue`), white text, `--color-blue-mid` hover | Main CTAs ("Contact Us", "Our Services") |
 | `secondary` | Blue border, transparent bg, hover fills | Secondary actions ("View Case Studies") |
 | `ghost` | Subtle, low-emphasis | Tertiary actions |
 

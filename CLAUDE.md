@@ -89,7 +89,7 @@ The `header.tsx` server wrapper imports `HeaderClient` to keep the boundary clea
 
 ### Styling System
 
-All brand colors and motion tokens are defined as **CSS custom properties** in `globals.css :root` and mapped to Tailwind via `@theme inline`. Theme direction = **more white, less blue** (see `DESIGN_GUIDELINE.md`): white/off-white dominant, blue as a refined accent rather than a full-bleed section field, **yellow (`#FACC15`)** feedback stars. The **Safe Glo** page uses its own **black / metallic-gold / white** sub-palette, scoped to that route only.
+All brand colors and motion tokens are defined as **CSS custom properties** in `globals.css :root` and mapped to Tailwind via `@theme inline`. Theme = **"Ultramarine & Ice"** (see `DESIGN_GUIDELINE.md`): one blue family derived from the logo hue (`#130390`) — **no cyan/azure anywhere** (those are Riviera Energy's colors; the client asked for clear separation) — over layered cool whites (white / snow / ice / mist). Blue is a refined accent, not a full-bleed section field; primary CTAs are **solid** blue (gradient buttons retired); **yellow (`#FACC15`)** feedback stars. The **Safe Glo** page uses its own **black / metallic-gold / white** sub-palette, scoped to that route only.
 
 **Important**: Base styles (`body`, headings) are in `@layer base {}` so Tailwind utility classes (e.g. `text-white` on dark sections) properly override them. In Tailwind v4, unlayered styles beat all layered styles.
 
@@ -129,8 +129,8 @@ Nav: Home | About Us | Our Services | Case Studies | Safe Glo | Contact
 
 ## Brand Quick Reference
 
-- **Theme**: More white, less blue — modern, clean. White/off-white dominant; refined blue accent (not full-bleed fields); **yellow `#FACC15`** feedback stars
-- **Brand blue**: `#130390` — sampled from the live-site logo PNG (`public/logo.png`); confirm exact hex with client. All usage flows through `--color-blue` in `globals.css`
+- **Theme**: "Ultramarine & Ice" — more white, less blue, modern, clean. Layered cool whites dominant; one blue family from the logo hue (**no cyan/azure — those are Energy's**); solid flat CTAs (no gradient buttons); footer = ink-indigo `#0B0733`; **yellow `#FACC15`** feedback stars
+- **Brand blue**: `#130390` — sampled from the live-site logo PNG (`public/logo.png`); confirm exact hex with client. All usage flows through `--color-blue` in `globals.css`; the supporting shades (`--color-blue-deep/-mid/-royal`, `--color-periwinkle`) derive from the same hue
 - **Brand promise**: "Reliability, Reactivity, and Responsiveness."
 - **Hero tagline**: "Your Gateway to the Energy Industry"
 - **Safe Glo sub-palette** (scoped to `/safe-glo`): Near-black `#0D0D0D` + metallic gold `~#C29A45` + white

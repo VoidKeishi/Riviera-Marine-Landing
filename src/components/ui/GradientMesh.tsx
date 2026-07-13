@@ -15,7 +15,7 @@ export function GradientMesh({ variant = 'light', className = '' }: GradientMesh
         <div
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(135deg, rgba(17,107,248,0.05) 0%, transparent 45%, rgba(33,188,238,0.04) 100%)',
+            background: 'linear-gradient(135deg, rgba(19,3,144,0.05) 0%, transparent 45%, rgba(142,150,243,0.06) 100%)',
           }}
         />
       </div>
@@ -31,7 +31,7 @@ export function GradientMesh({ variant = 'light', className = '' }: GradientMesh
       <div
         className="absolute inset-0"
         style={{
-          background: 'linear-gradient(145deg, #041D6E 0%, #063090 30%, #0840A8 55%, #06369A 75%, #042578 100%)',
+          background: 'linear-gradient(145deg, #0B0733 0%, #130390 45%, #2313B8 70%, #0E026E 100%)',
         }}
       />
 
@@ -39,15 +39,15 @@ export function GradientMesh({ variant = 'light', className = '' }: GradientMesh
       <div
         className="absolute -top-[20%] -right-[10%] w-[70%] h-[80%] rounded-full"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(17,107,248,0.3) 0%, rgba(9,88,179,0.1) 45%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(50,35,214,0.3) 0%, rgba(35,19,184,0.1) 45%, transparent 70%)',
         }}
       />
 
-      {/* Soft center-right cyan accent */}
+      {/* Soft center-right periwinkle accent */}
       <div
         className="absolute top-[25%] right-[5%] w-[50%] h-[55%] rounded-full"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(33,188,238,0.1) 0%, rgba(25,148,225,0.04) 40%, transparent 65%)',
+          background: 'radial-gradient(ellipse at center, rgba(142,150,243,0.12) 0%, rgba(142,150,243,0.04) 40%, transparent 65%)',
         }}
       />
     </div>

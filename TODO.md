@@ -8,7 +8,8 @@
 - [] **Contact** — full page with form (mock submit first; then wire Formspree / Resend). Stub with office info exists.
 
 ## Client follow-ups
-- [] **Confirm brand blue** — `#130390` was sampled from the live-site logo PNG; get the official hex from a brand asset.
+- [] **Confirm brand blue** — `#130390` was sampled from the live-site logo PNG; get the official hex from a brand asset. Now load-bearing: the whole "Ultramarine & Ice" family (deep/mid/royal/periwinkle + cool whites) derives from this hue.
+- [] **Show client the new scheme** — solid ultramarine CTAs, ink-indigo footer, cool layered whites; confirm it reads distinct enough from Riviera Energy.
 - [] **"ECPI projects"** stat label kept verbatim from the live site (user decision); mention to client that the industry term is "EPCI" in case they want it corrected.
 - [] Higher-res **logo asset** (current `public/logo.png` is 193×58, recovered from the Wix site — fine at header size, too small for OG images).
 - [] Confirm testimonial grammar stays verbatim (e.g. "more than 50% increased in social media followings").
@@ -21,6 +22,14 @@
 ---
 
 # DONE
+
+## Color scheme redesign — "Ultramarine & Ice" (2026-07-14)
+- [x] Client feedback: scheme too similar to Riviera Energy → redesigned around the logo's own hue (`#130390`, ~247°). Removed **all** Energy colors: cyan `#21BCEE`, azure `#1994E1`/`#116BF8`, the 4-stop gradient.
+- [x] New blue family: ink-indigo `#0B0733` (footer), ultramarine `#130390` (CTAs/accents), mid `#2313B8` (hover), royal `#3223D6` (eyebrows/links — fixes the `#1994E1` AA contrast fail), periwinkle `#8E96F3` (decorative only).
+- [x] Layered whites: white / snow `#FAFBFF` / ice `#F1F3FC` (off-white repointed) / mist `#E7EAFB` (accent band); neutrals cooled toward the family.
+- [x] Primary CTAs now **solid flat blue** (gradient buttons retired — Energy's signature); `.brand-gradient-text` recolored to a quiet in-family two-stop.
+- [x] GradientMesh (both variants), footer, SectionWrapper accent/dark, focus rings, hero glow all recolored. Safe Glo page untouched.
+- [x] Verified: build + lint clean; leftover-hex sweep clean; desktop/mobile/reduced-motion/Safe Glo screenshots eyeballed. Docs updated (`DESIGN_GUIDELINE.md`, `CLAUDE.md`).
 
 ## Scaffold + homepage session (2026-07-14)
 - [x] Scaffolded Next.js 16 App Router + Tailwind v4 app mirroring `../Riviera-Energy-Landing` (dropped Energy's unused deps; Leaflet deferred to the case-studies session). Git repo initialised.

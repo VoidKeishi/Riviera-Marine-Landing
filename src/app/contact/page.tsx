@@ -13,7 +13,7 @@ export default function ContactPage() {
     <section className="bg-white pt-28 pb-16 md:pt-40 md:pb-24">
       <div className="mx-auto max-w-3xl px-6 sm:px-8 lg:px-12 text-center">
         <ScrollReveal>
-          <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-light)]">
+          <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
             Contact
           </p>
         </ScrollReveal>

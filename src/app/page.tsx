@@ -82,7 +82,7 @@ export default function Home() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <ScrollReveal>
-                <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-light)]">
+                <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
                   Riviera Marine Solutions
                 </p>
               </ScrollReveal>
@@ -105,9 +105,9 @@ export default function Home() {
               </ScrollReveal>
             </div>
             <div className="relative lg:col-span-6">
-              {/* Soft blue glow behind the image card */}
+              {/* Soft periwinkle glow behind the image card */}
               <div
-                className="pointer-events-none absolute -top-10 -right-10 h-72 w-72 rounded-full bg-[var(--color-blue-light)]/10 blur-3xl"
+                className="pointer-events-none absolute -top-10 -right-10 h-72 w-72 rounded-full bg-[var(--color-periwinkle)]/25 blur-3xl"
                 aria-hidden="true"
               />
               <ScrollReveal delay={200}>
@@ -166,7 +166,7 @@ export default function Home() {
       <SectionWrapper background="white">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollReveal>
-            <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-light)]">
+            <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
               Who We Are
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl lg:text-5xl">
@@ -214,7 +214,7 @@ export default function Home() {
       {/* ── 4. Services preview ─────────────────────────── */}
       <SectionWrapper background="off-white">
         <ScrollReveal>
-          <p className="text-center text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-light)]">
+          <p className="text-center text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
             What We Do
           </p>
           <h2 className="mt-4 text-center font-display text-3xl font-bold md:text-4xl lg:text-5xl">
@@ -226,7 +226,7 @@ export default function Home() {
             <ScrollReveal key={service.title} delay={i * 100} className="h-full">
               <Link
                 href="/our-services"
-                className="group flex h-full flex-col rounded-xl border border-[var(--color-grey-100)] bg-white p-8 transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+                className="group flex h-full flex-col rounded-xl border border-[var(--color-grey-100)] bg-white p-8 transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)]"
               >
                 <div className="flex items-start gap-3">
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[var(--color-off-white)] text-[var(--color-blue)]">
@@ -239,7 +239,7 @@ export default function Home() {
                 <p className="mt-4 flex-grow text-sm leading-relaxed text-[var(--color-text-body)]">
                   {service.description}
                 </p>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-blue-light)]">
+                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-blue-royal)]">
                   Learn More
                   <svg
                     viewBox="0 0 24 24"
@@ -265,7 +265,7 @@ export default function Home() {
       <SectionWrapper background="accent">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollReveal>
-            <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-light)]">
+            <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
               Why Riviera Marine
             </p>
           </ScrollReveal>
@@ -290,7 +290,7 @@ export default function Home() {
       {/* ── 6. Case Studies preview ─────────────────────── */}
       <SectionWrapper background="white">
         <ScrollReveal>
-          <p className="text-center text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-light)]">
+          <p className="text-center text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
             Track Record
           </p>
           <h2 className="mt-4 text-center font-display text-3xl font-bold md:text-4xl lg:text-5xl">
@@ -305,7 +305,7 @@ export default function Home() {
             <ScrollReveal key={study.title} delay={i * 100} className="h-full">
               <Link
                 href="/case-studies"
-                className="group flex h-full flex-col rounded-xl border border-[var(--color-grey-100)] bg-white p-8 transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+                className="group flex h-full flex-col rounded-xl border border-[var(--color-grey-100)] bg-white p-8 transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)]"
               >
                 <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-off-white)] px-3 py-1 text-xs font-semibold text-[var(--color-blue)]">
                   <svg
@@ -357,7 +357,7 @@ export default function Home() {
       <section className="relative bg-[var(--color-off-white)] py-12 sm:py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
           <ScrollReveal>
-            <p className="text-center text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-light)]">
+            <p className="text-center text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
               Testimonials
             </p>
             <h2 className="mt-4 text-center font-display text-3xl font-bold md:text-4xl lg:text-5xl">

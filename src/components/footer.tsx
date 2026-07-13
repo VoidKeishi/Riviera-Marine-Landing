@@ -11,7 +11,7 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--color-blue)] text-white">
+    <footer className="bg-[var(--color-blue-deep)] text-white">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-16 md:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3">
           {/* Brand */}
@@ -49,7 +49,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[var(--color-text-on-dark-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-cyan)]"
+                    className="text-sm text-[var(--color-text-on-dark-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-periwinkle)]"
                   >
                     {link.label}
                   </Link>
@@ -72,7 +72,7 @@ export function Footer() {
               <p>
                 <a
                   href="tel:+6588302558"
-                  className="transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-cyan)]"
+                  className="transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-periwinkle)]"
                 >
                   +65 8830 2558
                 </a>
@@ -80,7 +80,7 @@ export function Footer() {
               <p>
                 <a
                   href="mailto:sales@riviera-marine.com"
-                  className="transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-cyan)]"
+                  className="transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-periwinkle)]"
                 >
                   sales@riviera-marine.com
                 </a>
