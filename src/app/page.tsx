@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionWrapper } from '@/components/ui/SectionWrapper';
 import { StatCard } from '@/components/home/StatCard';
-import { FeedbackCarousel } from '@/components/home/FeedbackCarousel';
+import { FeedbackSection } from '@/components/home/FeedbackSection';
 
 const stats = [
   { label: 'Combined experience of', value: 50, suffix: '+', unit: 'years' },
@@ -17,6 +17,7 @@ const stats = [
 const services = [
   {
     title: 'Global Market Access',
+    href: '/our-services#global-market-access',
     description:
       "Expanding your brand's reach and recognition in existing and new markets through our extensive global network.",
     icon: (
@@ -29,6 +30,7 @@ const services = [
   },
   {
     title: 'Strategic Procurement Recovery',
+    href: '/our-services#strategic-procurement-recovery',
     description:
       'Helping distressed projects regain control of procurement and restore momentum with tailored asset access.',
     icon: (
@@ -41,6 +43,7 @@ const services = [
   },
   {
     title: 'Sustainable Asset Management Programs',
+    href: '/our-services#sustainable-asset-management',
     description:
       'Optimising asset value across the full lifecycle with responsible buyback and refurbishment.',
     icon: (
@@ -225,7 +228,7 @@ export default function Home() {
           {services.map((service, i) => (
             <ScrollReveal key={service.title} delay={i * 100} className="h-full">
               <Link
-                href="/our-services"
+                href={service.href}
                 className="group flex h-full flex-col rounded-xl border border-[var(--color-grey-100)] bg-white p-8 transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)]"
               >
                 <div className="flex items-start gap-3">
@@ -354,27 +357,7 @@ export default function Home() {
       </SectionWrapper>
 
       {/* ── 7. Client Feedback ──────────────────────────── */}
-      <section className="relative bg-[var(--color-off-white)] py-12 sm:py-16 md:py-20">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-          <ScrollReveal>
-            <p className="text-center text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
-              Testimonials
-            </p>
-            <h2 className="mt-4 text-center font-display text-3xl font-bold md:text-4xl lg:text-5xl">
-              Client Feedback
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-base text-[var(--color-text-muted)] md:text-lg">
-              Their expertise transformed our operations significantly.
-            </p>
-          </ScrollReveal>
-        </div>
-        {/* Full-bleed marquee — cards scroll edge to edge beneath the masked fade */}
-        <div className="mt-12 px-6 sm:px-0">
-          <ScrollReveal>
-            <FeedbackCarousel />
-          </ScrollReveal>
-        </div>
-      </section>
+      <FeedbackSection />
 
       {/* ── 8. CTA band ─────────────────────────────────── */}
       <SectionWrapper background="white">

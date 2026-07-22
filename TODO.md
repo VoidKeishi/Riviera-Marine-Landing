@@ -1,9 +1,7 @@
 # TODO
 
 ## Pages (full builds — homepage patterns are ready to reuse)
-- [] **About Us** — company story + brand promise + Global Reach map (Singapore HQ + Paris). Team/values content **TBC — client to provide**. Stub exists.
-- [] **Our Services** — 3 service sections with verbatim copy from `CONTENT.md` + shared feedback carousel. Stub exists.
-- [] **Case Studies** — replicate Energy's **interactive map** (`ProjectExplorer` / Leaflet). Install `leaflet@^1.9.4`, `react-leaflet@^5.0.0`, `@types/leaflet@^1.9.21` in that session. **Refine the indicative coordinates** in `CONTENT.md`. Stub exists.
+- [] **Case Studies** — replicate Energy's **interactive map** (`ProjectExplorer` / Leaflet). Leaflet deps are **already installed** (About Us session). **Refine the indicative coordinates** in `CONTENT.md`. Stub exists.
 - [] **Safe Glo** — full product page in the black / metallic-gold / white palette. **Confirm exact gold hex** (currently `#C29A45`) from a brand asset. Decide if the EcoGuard sub-page is in scope. Styled stub exists.
 - [] **Contact** — full page with form (mock submit first; then wire Formspree / Resend). Stub with office info exists.
 
@@ -13,6 +11,7 @@
 - [] **"ECPI projects"** stat label kept verbatim from the live site (user decision); mention to client that the industry term is "EPCI" in case they want it corrected.
 - [] Higher-res **logo asset** (current `public/logo.png` is 193×58, recovered from the Wix site — fine at header size, too small for OG images).
 - [] Confirm testimonial grammar stays verbatim (e.g. "more than 50% increased in social media followings").
+- [] **Per-service photos** — the Our Services sections currently reuse existing site imagery (`hero-offshore` / `offshore-lift` / `stats-mobilisation`); ask the client for dedicated photos per service if available.
 
 ## Infrastructure
 - [] Contact form — wire a real service (Formspree / Resend).
@@ -22,6 +21,21 @@
 ---
 
 # DONE
+
+## Our Services page (2026-07-23)
+- [x] Full `/our-services` build — hero (verbatim H1/subtitle + 3 anchor jump-link chips), 3 alternating zigzag service sections (eyebrow "Service 0N" + icon, verbatim body split into paragraphs at sentence boundaries only, supporting image), shared Client Feedback carousel, CTA band. Copy verified **character-for-character** against `CONTENT.md` via script (all sic quirks kept: "Riviera provide", "etc…", "centred").
+- [x] Service 2 gets a "Sourcing Scope" chip row — verbatim fragments of the copy's own equipment enumeration (no invented copy).
+- [x] Extracted the homepage Client Feedback section into `src/components/home/FeedbackSection.tsx` (shared by Home + Our Services; markup unchanged, `FeedbackCarousel` untouched).
+- [x] Anchors: sections have `id` + `scroll-mt-28` (header is h-18/72px); homepage service cards now deep-link to `/our-services#<service>`.
+- [x] Verified: build (all routes static) + lint clean; desktop/mobile/reduced-motion screenshots eyeballed (zigzag alternates + stacks, chips wrap, carousel rolls / falls back to grid, homepage unchanged after refactor). Anchor targets verified in served HTML (hash-URL headless screenshots come out blank — tool quirk, not a bug).
+- Note: headless screenshots of pages with ScrollReveal need `--virtual-time-budget=60000`+ or they capture mid-fade; the homepage (stat counters + marquee) only renders fully with `--force-prefers-reduced-motion`.
+
+## About Us page (2026-07-23)
+- [x] Full `/about` build — 5 sections per `CONTENT.md`: split hero (verbatim About copy + `offshore-lift.jpg` + HQ/Paris pills), brand-promise accent band, "Who We Work With" chips, **Global Reach Leaflet map** (Singapore HQ pin with pulse + badge, Paris region pin) with Singapore/Paris location cards beneath, CTA band.
+- [x] Ported Energy's `GlobalReachMap`/`GlobalReachMapInner` pattern → `src/components/about/`; CSS renamed `re-` → `rm-` and recolored to the Ultramarine palette (HQ badge solid blue, periwinkle glows/popup accents — no cyan/amber/yellow). fitBounds padding widened to `[50,50]` so the 2-point bounds don't clip the HQ badge.
+- [x] Installed `leaflet@^1.9.4`, `react-leaflet@^5.0.0`, `@types/leaflet@^1.9.21` (earlier than planned — About needed the map; case-studies session no longer installs).
+- [x] Verified: build (all 8 routes static) + lint clean; desktop/mobile/reduced-motion screenshots eyeballed (both pins render, badge unclipped, chips wrap, cards stack). Team/values still TBC — expand when client provides.
+- Note: `npm audit` shows pre-existing Next 16.1.6 advisories (not from the Leaflet install) — consider bumping Next in a maintenance pass.
 
 ## Color scheme redesign — "Ultramarine & Ice" (2026-07-14)
 - [x] Client feedback: scheme too similar to Riviera Energy → redesigned around the logo's own hue (`#130390`, ~247°). Removed **all** Energy colors: cyan `#21BCEE`, azure `#1994E1`/`#116BF8`, the 4-stop gradient.
