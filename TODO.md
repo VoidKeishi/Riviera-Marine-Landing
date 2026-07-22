@@ -1,7 +1,6 @@
 # TODO
 
 ## Pages (full builds — homepage patterns are ready to reuse)
-- [] **Case Studies** — replicate Energy's **interactive map** (`ProjectExplorer` / Leaflet). Leaflet deps are **already installed** (About Us session). **Refine the indicative coordinates** in `CONTENT.md`. Stub exists.
 - [] **Safe Glo** — full product page in the black / metallic-gold / white palette. **Confirm exact gold hex** (currently `#C29A45`) from a brand asset. Decide if the EcoGuard sub-page is in scope. Styled stub exists.
 - [] **Contact** — full page with form (mock submit first; then wire Formspree / Resend). Stub with office info exists.
 
@@ -21,6 +20,13 @@
 ---
 
 # DONE
+
+## Case Studies page (2026-07-23)
+- [x] Full `/case-studies` build — hero (verbatim eyebrow/H1/subtitle), **interactive Leaflet map** section (`SectionWrapper` off-white, wide), global CTA band. Ported Energy's `ProjectExplorer`/`ProjectMap`/`ProjectMapInner` → `src/components/case-studies/CaseStudy*` with CSS `.proj-*` → `.rm-cs-*` recolored to Ultramarine (royal-blue dots, periwinkle glows, blue pulsing ring on selected — no cyan).
+- [x] Desktop (`md`+, matchMedia-gated so Leaflet never mounts hidden): CARTO Positron `light_nolabels` map, 3 divIcon pins, bottom-left detail card (location pill + title + Client/Equipment dl + labeled **Problem / Solution / Value-Add**), bottom-right clickable legend, zoom control top-right. Mobile: stacked cards, no map. All copy verified **char-for-char** vs `CONTENT.md` (21/21 fields incl. "BallTec", "&/or purchase", "3.3m x 6.5mtr").
+- [x] **Coordinates refined** (CONTENT.md updated): Thailand `[11.2, 101.2]` mid-gulf, Singapore Strait `[1.18, 103.87]`, Jurong shipyard `[1.30, 103.68]`. flyTo uses per-study `mapZoom` (7 / 10 / 10) — the two Singapore pins only separate at ~z10; `maxZoom` raised to 12. Initial view = fitBounds overview of all 3 pins; the default selection doesn't auto-fly (guarded by last-flown-id ref, not effect count — StrictMode runs effects twice in dev).
+- [x] Verified **interactively** via Playwright-core driving system Chrome (installed in scratchpad, not the project): 3 markers + tiles loaded, legend click → flyTo + card swap (CS2, CS3), direct pin click → selects study; desktop/mobile/reduced-motion screenshots eyeballed. Build (8 static routes) + lint clean (`useSyncExternalStore` for the md+ gate — the `setState`-in-effect matchMedia pattern from Energy now fails `react-hooks/set-state-in-effect`).
+- Note: homepage case-study cards still link to plain `/case-studies` — map selection isn't URL-addressable; add a `?study=` reader if per-study deep-links are ever wanted.
 
 ## Our Services page (2026-07-23)
 - [x] Full `/our-services` build — hero (verbatim H1/subtitle + 3 anchor jump-link chips), 3 alternating zigzag service sections (eyebrow "Service 0N" + icon, verbatim body split into paragraphs at sentence boundaries only, supporting image), shared Client Feedback carousel, CTA band. Copy verified **character-for-character** against `CONTENT.md` via script (all sic quirks kept: "Riviera provide", "etc…", "centred").

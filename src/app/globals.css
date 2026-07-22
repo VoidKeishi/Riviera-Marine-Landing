@@ -308,6 +308,111 @@
 }
 
 /* ============================================
+   Case Study Map — Markers & Controls
+   ============================================ */
+
+/* Reset Leaflet's default icon styles */
+.leaflet-marker-cs,
+.leaflet-marker-cs-selected {
+  background: none !important;
+  border: none !important;
+}
+
+/* Marker base */
+.rm-cs-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ── Default Marker ── */
+
+.rm-cs-marker__glow {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(142, 150, 243, 0.35);
+  transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rm-cs-marker:hover .rm-cs-marker__glow {
+  transform: scale(1.6);
+  background: rgba(142, 150, 243, 0.45);
+}
+
+.rm-cs-marker__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-blue-royal, #3223D6);
+  box-shadow: 0 0 0 3px rgba(50, 35, 214, 0.2), 0 2px 8px 2px rgba(50, 35, 214, 0.25);
+  position: relative;
+  z-index: 2;
+  transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rm-cs-marker:hover .rm-cs-marker__dot {
+  background: var(--color-blue, #130390);
+  box-shadow: 0 0 0 4px rgba(50, 35, 214, 0.3), 0 2px 14px 4px rgba(142, 150, 243, 0.45);
+  transform: scale(1.15);
+}
+
+/* ── Selected Marker ── */
+
+.rm-cs-marker__ring {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(50, 35, 214, 0.45);
+  animation: rm-cs-ring-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.rm-cs-marker__dot--selected {
+  width: 18px;
+  height: 18px;
+  background: var(--color-blue, #130390);
+  box-shadow: 0 0 0 4px rgba(50, 35, 214, 0.25), 0 2px 16px 4px rgba(142, 150, 243, 0.5);
+}
+
+@keyframes rm-cs-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* ── Case Study Map Leaflet UI Overrides — Light ── */
+
+.rm-cs-map .leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(11, 7, 51, 0.1) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.rm-cs-map .leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--color-blue-deep, #0B0733) !important;
+  border-bottom: 1px solid rgba(11, 7, 51, 0.06) !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  font-size: 16px !important;
+  transition: background 200ms ease;
+}
+.rm-cs-map .leaflet-control-zoom a:hover {
+  background: rgba(50, 35, 214, 0.08) !important;
+}
+
+/* ============================================
    Reduced Motion
    ============================================ */
 

@@ -186,7 +186,7 @@ Registration: Registration No. 201928134Z
 - **Layout**: Map (desktop) / cards (mobile). Data per study below → feeds the `caseStudy` shape (title, location, coordinates, sector, client, equipment, problem, solution, valueAdd).
 
 **Case Study 1 — Offshore Container – Hazardous Zone**
-- **Location**: Offshore, Thailand — **Coordinates** (indicative, refine): `[12.5, 100.9]`
+- **Location**: Offshore, Thailand — **Coordinates** (indicative, refined 2026-07-23): `[11.2, 101.2]` — mid-Gulf of Thailand, clearly open water
 - **Client**: UK Subsea Equipment Manufacturer
 - **Equipment**: Certified Electrical 10FT Offshore DNV Workshop Container
 - **Problem**: "The client was unable to source for a fully certified Electrical DNV 10FT Workshop Container available in Thailand or APAC region."
@@ -194,7 +194,7 @@ Registration: Registration No. 201928134Z
 - **Value-Add**: "By tapping into Riviera's strong international network, BallTec was able to find a solution promptly and suitable for their needs"
 
 **Case Study 2 — Mooring Buoys – Testing Application**
-- **Location**: Offshore, Singapore — **Coordinates** (indicative, refine): `[1.20, 103.85]`
+- **Location**: Offshore, Singapore — **Coordinates** (indicative, refined 2026-07-23): `[1.18, 103.87]` — Singapore Strait anchorage
 - **Client**: Dutch EPCI Contractor
 - **Equipment**: 60 Pieces of Mooring Buoy
 - **Problem**: "The Client's Vessel was due to sail in 3 days & needed to execute Hydroacoustic Release tests offshore...The client's procurement was unable to source for the technically apt solution nor in the quantities needed in the region."
@@ -202,7 +202,7 @@ Registration: Registration No. 201928134Z
 - **Value-Add**: "Riviera Team's displayed acute Technical Expertise on this urgent mobilisation...the solution was promptly delivered in time to the vessel."
 
 **Case Study 3 — Vessel Support**
-- **Location**: Shipyard, Singapore — **Coordinates** (indicative, refine): `[1.26, 103.70]`
+- **Location**: Shipyard, Singapore — **Coordinates** (indicative, refined 2026-07-23): `[1.30, 103.68]` — Jurong shipyard area
 - **Client**: Vessel Owner, Netherlands
 - **Equipment**: Yokohama Fenders, 3.3m x 6.5mtr
 - **Problem**: "Due to the arrival schedule of the vessel, there was limited shipyard space available for berthing. The shipyard's quayside fenders were also not sufficient to prevent any damage of the vessel while berthing"
