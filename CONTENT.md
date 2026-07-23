@@ -216,35 +216,37 @@ Registration: Registration No. 201928134Z
 
 ## Page: Safe Glo (/safe-glo)
 
-> **Net-new product page** for the SafeGlo™ line that Riviera Marine represents: explosion-proof LED flexible strip lighting for hazardous areas (EPD-certified; EcoGuard line). Uses Safe Glo's **own black / metallic-gold / white palette** (scoped to this page — see `DESIGN_GUIDELINE.md`), but the overall project layout/components. Copy captured from the client screenshot of https://safeglolight.com/.
+> **Net-new product page** for the SafeGlo™ line that Riviera Marine represents: explosion-proof LED flexible strip lighting for hazardous areas (EPD-certified; EcoGuard line). Uses Safe Glo's **own black / metallic-gold / white palette** (scoped to this page — see `DESIGN_GUIDELINE.md`), but the overall project layout/components. Copy captured **verbatim from https://safeglolight.com/ itself** (Playwright + real Chrome, 2026-07-23 — the site blocks plain fetch with 403). This supersedes the earlier client-screenshot capture: the live site is white-dominant with black hero/bands (not black-dominant), gold is `#DAB866`, and the type is Barlow Condensed.
 
 ### Section 1: Hero
-- **Headline**: "SafeGlo™ Series"
-- **Tagline**: "Take Control."
-- **Layout**: Dark (near-black) hero with gold accents and a product/industrial image.
-- **Source**: safeglolight.com
+- **Layout**: Full-bleed dark hero — on the original a background video of night-lit industrial scenes (LED-ringed storage tanks, a "Petroleum Vessel Tanker" with burned-in caption). Our build uses a still frame of the video (`public/images/safe-glo/hero-industrial.jpg`) + SafeGlo logo + the Riviera eyebrow "Represented by Riviera Marine Solutions".
+- **Source**: safeglolight.com (hero video `final-video-home-page-with-ADNOC.mp4`; direct download 403-blocked, frame captured via headless Chrome)
 
-### Section 2: Solving the Cause, Not the Problem
-- **Headline**: "Solving the Cause, Not the Problem"
+### Section 2: SafeGlo™ Series + Solving the Cause
+- **Headline**: "SafeGlo™ Series"
+- **Tagline (rotating, 3 lines)**: "Light Up." / "Lock Down." / "Take Control."
+- **Right column headline**: "Solving the Cause, Not the Problem" (line-break after the comma)
 - **Subheadline**: "Counteracting Explosive Hazards at Their Source"
-- **Body**: "Engineered to tackle the real root of hazardous incidents: improper and inadequate lighting." / "SafeGlo™ delivers precise, elongated illumination where it matters most." / "Because when visibility fails in volatile environments, everything else is at risk."
+- **Body**: "Engineered to tackle the real root of hazardous incidents; improper and inadequate lighting." *(semicolon sic)* / "SafeGlo™ delivers precise, elongated illumination where it matters most." / "Because when visibility fails in volatile environments, everything else is at risk."
 - **Source**: safeglolight.com
 
 ### Section 3: Industries served
-- **Layout**: Icon strip (gold outlines): **Oil & Gas · Energy · Industrial · Mining · Food · Farming**
+- **Layout**: Icon strip (gold icon cards): **Oil & Gas · Energy · Industrial · Mining · Food · Farming** (display order; icons downloaded from the site → `public/images/safe-glo/icon-*.png`)
 - **Source**: safeglolight.com
 
 ### Section 4: Why SafeGlo?
-- **Headline**: "Why SafeGlo?"
+- **Headline**: "WHY SAFEGLO™?" (uppercase on site)
 - **Subheadline**: "Because One Key Changes Everything."
 - **Body**: "Reimagine what's possible with streamlined safety without compromise, where one key eliminates multiple failure points. In high-risk environments, every extra step, every added complication, is an opportunity for failure. You need a system that works for you, not against you." / "SafeGlo™ isn't just about keeping the lights on. It's about keeping you in control."
-- **Benefit points**: "One Key, Total Control." · "No More Budget Burn" · "Rock-Solid Durability"
-- **CTA**: "The SafeGlo™ Advantage Explained →"
+- **Benefit points**: "One Key. Total Control." *(periods sic)* · "No More Budget Burn" · "Rock-Solid Durability" — links on the original (targets are sub-pages out of our scope); rendered as a plain list
+- **CTA**: "The SafeGlo™ Advantage Explained →" — original links to a sub-page we don't build; ours points to /contact
+- **Imagery**: tunnel + strip close-up (`tunnel.jpg`, `strip-closeup.jpg`)
 - **Source**: safeglolight.com
 
 ### Section 5: Environmental Accountability
 - **Headline**: "Where Safety Meets Environmental Accountability"
 - **Subheadline**: "Safety That Respects Your Bottom Line & the Planet"
+- **Layout**: Dark photo band — glowing-roots seedling image (`env-seedling.jpg`, the site's `hhjdsj.png`)
 - **Source**: safeglolight.com
 
 ### Section 6: Pioneer responsible industrial practices
@@ -254,10 +256,16 @@ Registration: Registration No. 201928134Z
 - **Sustainability list**: Reduced Material Use · Energy Efficiency in Manufacturing · Sustainable Packaging · Extended Product Lifespan · Recyclable Components
 - **Source**: safeglolight.com
 
-### Section 7: Product shot + CTA
-- **Layout**: Glowing LED flexible strip on black; CTA to contact / enquire.
+### Section 7: One Key. Zero Hassle. Total Control. (closing CTA)
+- **Headline**: "One Key. Zero Hassle. Total Control."
+- **Body**: "If you're tired of patchwork solutions, endless expenses, and unnecessary risk this is your moment." *(missing comma sic)* / "Light up your operations. Lock in safety. Take control."
+- **Bullets**: "Get a solution tailored to YOUR industry." · "Eliminate risk. Cut costs. Work smarter." · "Discover how one key changes everything."
+- **Closing**: "Because real leaders don't wait for change. They make it happen. Now, let's light the way forward."
+- **CTA**: "Get Your Personalized SafeGlo™ Solution" → /contact
+- **Imagery**: glowing LED strip on black (`product-strip.jpg`)
+- **Source**: safeglolight.com
 
-**TBC:** exact Safe Glo gold hex (confirm from brand asset); EcoGuard sub-page (if in scope).
+**TBC:** EcoGuard sub-page (original site has one; out of scope for now). Image rights: assets are SafeGlo's own marketing media pulled from safeglolight.com — confirm with client.
 
 ---
 

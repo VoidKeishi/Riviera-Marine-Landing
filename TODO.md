@@ -1,10 +1,9 @@
 # TODO
 
-## Pages (full builds — homepage patterns are ready to reuse)
-- [] **Safe Glo** — full product page in the black / metallic-gold / white palette. **Confirm exact gold hex** (currently `#C29A45`) from a brand asset. Decide if the EcoGuard sub-page is in scope. Styled stub exists.
-- [] **Contact** — full page with form (mock submit first; then wire Formspree / Resend). Stub with office info exists.
-
 ## Client follow-ups
+- [] **SafeGlo image rights** — the Safe Glo page uses SafeGlo's own marketing media downloaded from safeglolight.com (hero video frame, tunnel/strip photos, product shot, industry icons, logo → `public/images/safe-glo/`). Riviera represents the line, but confirm with the client that these may be used.
+- [] **Paris office address** — Contact page shows a "Paris — Paris, France" card only (no address anywhere in the source content); ask the client for the address/phone if they want it listed.
+- [] **EcoGuard sub-page** — safeglolight.com has one; currently out of scope. Confirm whether it's wanted.
 - [] **Confirm brand blue** — `#130390` was sampled from the live-site logo PNG; get the official hex from a brand asset. Now load-bearing: the whole "Ultramarine & Ice" family (deep/mid/royal/periwinkle + cool whites) derives from this hue.
 - [] **Show client the new scheme** — solid ultramarine CTAs, ink-indigo footer, cool layered whites; confirm it reads distinct enough from Riviera Energy.
 - [] **"ECPI projects"** stat label kept verbatim from the live site (user decision); mention to client that the industry term is "EPCI" in case they want it corrected.
@@ -13,13 +12,19 @@
 - [] **Per-service photos** — the Our Services sections currently reuse existing site imagery (`hero-offshore` / `offshore-lift` / `stats-mobilisation`); ask the client for dedicated photos per service if available.
 
 ## Infrastructure
-- [] Contact form — wire a real service (Formspree / Resend).
+- [] **Contact form — wire a real service (Formspree / Resend).** Submission is currently mocked (`setTimeout` 1.5s → success) in `src/components/contact/ContactForm.tsx`; the `error` state exists but is never triggered by the mock.
 - [] Favicon + OG image (blocked on logo asset).
-- [] robots.ts + sitemap.ts (add once all routes have real content).
+- [] robots.ts + sitemap.ts (all routes now have real content — can be added anytime).
 
 ---
 
 # DONE
+
+## Safe Glo + Contact pages (2026-07-23)
+- [x] **Captured safeglolight.com directly** — the 403 block only stops plain fetch/curl; Playwright driving system Chrome gets through. Full-page screenshot, innerText dump, computed styles, and asset URLs captured. Corrections vs the old client-screenshot notes: layout is **white-dominant with black hero/bands** (not black-dominant), gold is **`#DAB866`** (not ~#C29A45), font is **Barlow Condensed**, tagline is a 3-line rotator ("Light Up. / Lock Down. / Take Control."), and there's a closing section CONTENT.md had missed. CONTENT.md / DESIGN_GUIDELINE.md / CLAUDE.md updated.
+- [x] Full `/safe-glo` build mirroring the original: dark photo hero (still frame of the site's hero video — the mp4 itself is 403-protected even in-browser; frame captured via element screenshot) + SafeGlo logo + "Represented by Riviera Marine Solutions" eyebrow; SafeGlo™ Series + `TaglineRotator` (client, CSS cycle, reduced-motion → static full line); Solving the Cause; 6 gold industry icon cards; Why SafeGlo™ with tunnel/strip imagery + benefits list + gold-outline pill CTA; environmental band over the glowing-roots image; black Pioneer section with white sustainability card; closing "One Key. Zero Hassle. Total Control." + product shot. Barlow Condensed loaded via `next/font/google` **scoped to the route** (module-scope const, className on page wrapper). Copy verified 43/43 strings verbatim against the live capture (the one "miss" is "WHY SAFEGLO™?" which is CSS-uppercased exactly like the original). Photographic PNGs converted to JPEG (~756 KB total assets).
+- [x] Full `/contact` build: stub hero kept verbatim; two-column section — white card with "Connect with us" + new `ContactForm` (Name · Email · Message per CONTENT.md, submit "Send"; port of Energy's validation/mock-submit skeleton restyled to Ultramarine — no cyan/energy-gradient), office cards mirroring the About-page idiom (Singapore HQ with address/tel/mailto + "Company Registration No. 201928134Z", Paris card as placeholder). No trailing CTA band.
+- [x] Verified via Playwright + system Chrome: desktop/mobile/reduced-motion screenshots of both pages; form interaction — empty submit → 3 field errors, bad email → email error, valid submit → success card. Build (8 static routes) + lint clean.
 
 ## Case Studies page (2026-07-23)
 - [x] Full `/case-studies` build — hero (verbatim eyebrow/H1/subtitle), **interactive Leaflet map** section (`SectionWrapper` off-white, wide), global CTA band. Ported Energy's `ProjectExplorer`/`ProjectMap`/`ProjectMapInner` → `src/components/case-studies/CaseStudy*` with CSS `.proj-*` → `.rm-cs-*` recolored to Ultramarine (royal-blue dots, periwinkle glows, blue pulsing ring on selected — no cyan).

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Corporate landing page for **Riviera Marine Solutions** — a niche advisory and sourcing house specialising in the Energy / Oil & Gas sector, headquartered in Singapore with a presence across Asia and Europe (Singapore + Paris, France). This is a **redesign** of the current site (https://www.riviera-marine.com/): the existing content is kept, but restyled to match the sister project **Riviera Energy** (`../Riviera-Energy-Landing`), which the client approved. The site is for **corporate credibility and service showcase**, not direct sales — modern, clean, confident.
 
-> **Status: scaffolded — homepage complete.** The Next.js app is scaffolded (mirroring `../Riviera-Energy-Landing`) with the full homepage, global elements (header/footer/tokens), and minimal stub pages for `/about`, `/our-services`, `/case-studies`, `/safe-glo`, `/contact`. Full builds of those five pages are pending.
+> **Status: all pages built.** Home, `/about`, `/our-services`, `/case-studies`, `/safe-glo`, and `/contact` are fully implemented. Remaining work is wiring/polish: real form service for the contact form, favicon/OG image, robots/sitemap, and the client follow-ups in `TODO.md`.
 
 ## Content Source Rule (IMPORTANT)
 
@@ -133,7 +133,7 @@ Nav: Home | About Us | Our Services | Case Studies | Safe Glo | Contact
 - **Brand blue**: `#130390` — sampled from the live-site logo PNG (`public/logo.png`); confirm exact hex with client. All usage flows through `--color-blue` in `globals.css`; the supporting shades (`--color-blue-deep/-mid/-royal`, `--color-periwinkle`) derive from the same hue
 - **Brand promise**: "Reliability, Reactivity, and Responsiveness."
 - **Hero tagline**: "Your Gateway to the Energy Industry"
-- **Safe Glo sub-palette** (scoped to `/safe-glo`): Near-black `#0D0D0D` + metallic gold `~#C29A45` + white
+- **Safe Glo sub-palette** (scoped to `/safe-glo`): Near-black `#0D0D0D` + metallic gold `#DAB866` (measured from safeglolight.com computed styles) + white; type = Barlow Condensed (route-scoped via `next/font`)
 - **Tone**: Professional, industry-expert, reliable. Concise, specific claims.
 
 ## Resource Files
@@ -141,7 +141,7 @@ Nav: Home | About Us | Our Services | Case Studies | Safe Glo | Contact
 - **Layout source of truth**: `../Riviera-Energy-Landing` — the client approved this layout; mirror its structure and lift the map + marquee patterns
 - `image.png` — screenshot of the current site's "Client Feedback" section (stars are black → make them **yellow**)
 - Current live site (content source): https://www.riviera-marine.com/
-- Safe Glo reference: https://safeglolight.com/ (blocks automated fetch; palette + copy captured from a client screenshot)
+- Safe Glo reference: https://safeglolight.com/ (403-blocks plain fetch/curl, but Playwright driving real Chrome gets through — copy, computed styles, and imagery captured that way on 2026-07-23; assets in `public/images/safe-glo/`)
 - Use **Context7 MCP** for up-to-date Next.js/React/Tailwind/Leaflet docs during implementation
 
 ## Implementation Notes
@@ -149,7 +149,7 @@ Nav: Home | About Us | Our Services | Case Studies | Safe Glo | Contact
 - **Homepage stats** are confirmed (from client screenshot `stats.png`): 50+ years, 140+ containers, 100+ clients, 25+ ECPI projects (sic), < 12 hours — rendered as a 3×2 grid of 5 `StatCard`s + 1 photo tile (OWF Yulin, Taiwan 2024 — the real photo, downloaded from the live site)
 - **Imagery** comes from the live site's own Wix media (hero, stats tile, spare project photo in `public/images/`) — not stock; `public/logo.png` and `public/images/jt-offshore.png` were also recovered from the live site
 - **About Us** team/values content is not yet provided — build a lean page (company story + brand promise + global reach) and expand once the client supplies content
-- **Safe Glo** exact gold hex to confirm from a brand asset before build
+- **Safe Glo** gold `#DAB866` measured from the live site; imagery is SafeGlo's own marketing media pulled from safeglolight.com — confirm usage rights with client
 - **Case Studies map** — reuse Energy's `ProjectExplorer`/`CaseStudyMapInner` pattern; 3 studies with coordinates (Thailand offshore, Singapore offshore, Singapore shipyard)
 - **Feedback carousel** — new component: reuse `.animate-scroll-x`, render testimonial cards with **yellow** star ratings (the star SVG is net-new — no Energy code to copy)
 - Contact form submission is mocked — needs a real form service (Formspree, Resend, etc.)

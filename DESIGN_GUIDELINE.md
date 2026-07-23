@@ -61,13 +61,16 @@ Key phrases can be highlighted with `text-[var(--color-blue)] font-semibold` wit
 
 ### Safe Glo sub-palette (scoped to `/safe-glo` only)
 
-> The Safe Glo product page keeps Safe Glo's **own** branding (black / metallic-gold / white) per the brief — deliberately different from the white-dominant Marine site. Applies only on this route. Captured from the client screenshot of safeglolight.com.
+> The Safe Glo product page keeps Safe Glo's **own** branding per the brief. Applies only on this route. Values measured **directly from safeglolight.com** (Playwright capture, 2026-07-23), superseding the earlier screenshot-derived approximation.
 
-| Name | Hex (approx) | Role |
+| Name | Hex | Role |
 |---|---|---|
-| **Near-black** | `#0D0D0D` | Dark section fields, hero, footer, product backdrop |
-| **Metallic Gold** | `~#C29A45` *(confirm exact hex from brand asset)* | Signature accent — logo, headings, icon outlines, dividers, CTAs |
-| **White** | `#FFFFFF` | Content surface, white cards, body text on dark |
+| **Near-black** | `#0D0D0D` | Hero, dark bands, product backdrop |
+| **Metallic Gold** | `#DAB866` *(measured `rgb(218,184,102)` from the site's h2/link computed styles)* | Signature accent — headings, icon cards, dividers, outline-pill CTAs |
+| **White** | `#FFFFFF` | Content sections, white cards, body text on dark |
+| Body grey | `#424242` / `#2b2b2b` | Body text / headings on white (site uses `rgba(66,66,66,0.95)`) |
+
+**Layout**: the original is **white-dominant with black hero/bands** (hero video, environmental band, pioneer section, footer) — not black-dominant as earlier assumed. **Type**: the original is set entirely in **Barlow Condensed**; our page loads it via `next/font/google` scoped to the route (module-scope const in `safe-glo/page.tsx`, className on the page wrapper). CTAs are **gold-outline pills** (rounded-full, thin gold border, gold text; hover fills gold with black text).
 
 ---
 
@@ -79,7 +82,7 @@ Pages are **mostly white**, with light/off-white alternation for rhythm. Dark fi
 - **White** (`bg-white`) — primary content sections (default)
 - **Off-white** (`bg-[var(--color-off-white)]`) — alternating sections via `<SectionWrapper background="off-white">`
 - **Dark/accent** — reserved for the footer and at most one CTA band; use a light blue or ink tint rather than full indigo
-- **Safe Glo page** — the exception: black-dominant with gold accents
+- **Safe Glo page** — the exception: mirrors safeglolight.com — white content sections between a black hero and black bands, gold accents throughout
 
 ### Section header pattern
 
