@@ -22,6 +22,8 @@ export const metadata: Metadata = {
 interface Service {
   id: string;
   number: string;
+  /* Strategy 2026 pillar word this service delivers on. */
+  pillar: string;
   title: string;
   icon: ReactNode;
   image: { src: string; alt: string };
@@ -36,6 +38,7 @@ const services: Service[] = [
   {
     id: 'global-market-access',
     number: '01',
+    pillar: 'Grow.',
     title: 'Global Market Access',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
@@ -57,6 +60,7 @@ const services: Service[] = [
   {
     id: 'strategic-procurement-recovery',
     number: '02',
+    pillar: 'Solve.',
     title: 'Strategic Procurement Recovery',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
@@ -88,6 +92,7 @@ const services: Service[] = [
   {
     id: 'sustainable-asset-management',
     number: '03',
+    pillar: 'Improve.',
     title: 'Sustainable Asset Management Programs',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
@@ -107,20 +112,22 @@ const services: Service[] = [
   },
 ];
 
+const headingStyle =
+  'font-display font-bold uppercase tracking-[0.02em]';
+
 export default function OurServicesPage() {
   return (
     <>
       {/* ── 1. Hero ─────────────────────────────────────── */}
-      <section className="bg-white pt-28 pb-12 md:pt-40 md:pb-16">
+      <section className="bg-ivory pt-28 pb-12 md:pt-40 md:pb-16">
         <div className="mx-auto max-w-3xl px-6 text-center sm:px-8 lg:px-12">
           <ScrollReveal>
-            <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
-              What We Do
-            </p>
+            <span className="brass-rule mx-auto" aria-hidden="true" />
+            <p className="eyebrow mt-5">What We Do</p>
           </ScrollReveal>
           <ScrollReveal delay={100}>
-            <h1 className="mt-4 font-display text-4xl font-bold md:text-5xl lg:text-6xl">
-              Our Services
+            <h1 className={`mt-4 text-4xl md:text-5xl lg:text-6xl ${headingStyle}`}>
+              Our <span className="text-brass">Services.</span>
             </h1>
             <p className="mt-4 text-lg text-[var(--color-text-body)] md:text-xl">
               Our Expertise in Oil and Gas Solutions
@@ -135,7 +142,7 @@ export default function OurServicesPage() {
                 <a
                   key={service.id}
                   href={`#${service.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--color-grey-100)] bg-[var(--color-off-white)] px-4 py-2 text-sm font-semibold text-[var(--color-blue)] transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)]"
+                  className="inline-flex items-center gap-2 border border-hairline bg-stone px-4 py-2 text-sm font-semibold text-navy transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-0.5 hover:border-brass hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                 >
                   {service.icon}
                   {service.title}
@@ -149,30 +156,34 @@ export default function OurServicesPage() {
       {/* ── 2–4. Service sections (alternating zigzag) ──── */}
       {services.map((service, i) => {
         const flipped = i % 2 === 1;
-        const onOffWhite = flipped; // rhythm: white → off-white → white
+        const onStone = flipped; // rhythm: base → stone → base
         return (
           <SectionWrapper
             key={service.id}
             id={service.id}
             className="scroll-mt-28"
-            background={onOffWhite ? 'off-white' : 'white'}
+            background={onStone ? 'stone' : 'base'}
           >
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <div className={`lg:col-span-7 ${flipped ? 'lg:order-2' : ''}`}>
                 <ScrollReveal>
                   <div className="flex items-center gap-3">
                     <span
-                      className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-[var(--color-blue)] ${
-                        onOffWhite ? 'bg-white' : 'bg-[var(--color-off-white)]'
+                      className={`flex h-9 w-9 flex-shrink-0 items-center justify-center text-brass ${
+                        onStone ? 'bg-ivory' : 'bg-sand'
                       }`}
                     >
                       {service.icon}
                     </span>
-                    <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
-                      Service {service.number}
+                    <p className="font-display text-sm font-semibold tracking-[0.14em] text-brass">
+                      {service.number}{' '}
+                      <span className="text-[var(--color-text-muted)]">/ 03</span>
                     </p>
                   </div>
-                  <h2 className="mt-4 font-display text-3xl font-bold leading-tight md:text-4xl">
+                  <p className={`mt-6 text-2xl text-brass-deep md:text-3xl ${headingStyle}`}>
+                    {service.pillar}
+                  </p>
+                  <h2 className={`mt-2 text-3xl leading-tight md:text-4xl ${headingStyle}`}>
                     {service.title}
                   </h2>
                 </ScrollReveal>
@@ -190,15 +201,15 @@ export default function OurServicesPage() {
                 </ScrollReveal>
                 {service.chips && (
                   <ScrollReveal delay={200}>
-                    <p className="mt-8 text-xs font-sans font-semibold uppercase tracking-widest text-[var(--color-text-muted)]">
+                    <p className="mt-8 text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
                       {service.chips.label}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {service.chips.items.map((item) => (
                         <span
                           key={item}
-                          className={`rounded-full border border-[var(--color-grey-100)] px-4 py-1.5 text-sm font-semibold text-[var(--color-blue)] ${
-                            onOffWhite ? 'bg-white' : 'bg-[var(--color-off-white)]'
+                          className={`border border-hairline px-4 py-1.5 text-sm font-semibold text-navy ${
+                            onStone ? 'bg-ivory' : 'bg-stone'
                           }`}
                         >
                           {item}
@@ -211,22 +222,24 @@ export default function OurServicesPage() {
               <div
                 className={`relative lg:col-span-5 ${flipped ? 'lg:order-1' : ''}`}
               >
-                <div
-                  className={`pointer-events-none absolute -top-10 h-72 w-72 rounded-full bg-[var(--color-periwinkle)]/25 blur-3xl ${
-                    flipped ? '-left-10' : '-right-10'
-                  }`}
-                  aria-hidden="true"
-                />
                 <ScrollReveal delay={200}>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl">
-                    <Image
-                      src={service.image.src}
-                      alt={service.image.alt}
-                      fill
-                      priority={i === 0}
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover"
+                  <div className="relative">
+                    <div
+                      className={`absolute -top-4 h-full w-full border border-brass ${
+                        flipped ? '-left-4' : '-right-4'
+                      }`}
+                      aria-hidden="true"
                     />
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <Image
+                        src={service.image.src}
+                        alt={service.image.alt}
+                        fill
+                        priority={i === 0}
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        className="img-duotone object-cover"
+                      />
+                    </div>
                   </div>
                 </ScrollReveal>
               </div>
@@ -239,11 +252,13 @@ export default function OurServicesPage() {
       <FeedbackSection />
 
       {/* ── 6. CTA ──────────────────────────────────────── */}
-      <SectionWrapper background="white">
+      <SectionWrapper background="base">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollReveal>
-            <h2 className="font-display text-3xl font-bold md:text-4xl lg:text-5xl">
-              Connect with Industry Experts
+            <span className="brass-rule mx-auto" aria-hidden="true" />
+            <h2 className={`mt-6 text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
+              Connect with Industry{' '}
+              <span className="text-brass">Experts.</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={100}>

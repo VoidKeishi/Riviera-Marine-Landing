@@ -41,33 +41,36 @@ const pinIcon = (
   </svg>
 );
 
+const headingStyle =
+  'font-display font-bold uppercase tracking-[0.02em]';
+
 export default function AboutPage() {
   return (
     <>
       {/* ── 1. Hero / Intro ─────────────────────────────── */}
-      <section className="relative overflow-hidden bg-white pt-28 pb-16 md:pt-40 md:pb-24">
+      <section className="relative overflow-hidden bg-ivory pt-28 pb-16 md:pt-40 md:pb-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <ScrollReveal>
-                <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
-                  Who We Are
-                </p>
+                <span className="brass-rule" aria-hidden="true" />
+                <p className="eyebrow mt-5">Who We Are</p>
               </ScrollReveal>
               <ScrollReveal delay={100}>
-                <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
-                  About Riviera Marine Solutions
+                <h1 className={`mt-4 text-4xl leading-tight md:text-5xl lg:text-6xl ${headingStyle}`}>
+                  About Riviera Marine{' '}
+                  <span className="text-brass">Solutions.</span>
                 </h1>
               </ScrollReveal>
               <ScrollReveal delay={200}>
                 <p className="mt-8 text-base leading-relaxed md:text-lg">
                   Headquartered in Singapore, Riviera Marine Solutions is a{' '}
-                  <span className="font-semibold text-[var(--color-blue)]">
+                  <span className="font-semibold text-navy">
                     niche advisory and sourcing house
                   </span>{' '}
                   specialised in the Energy sector. With a strong presence
                   across Asia and Europe&mdash;most notably in{' '}
-                  <span className="font-semibold text-[var(--color-blue)]">
+                  <span className="font-semibold text-navy">
                     Singapore and Paris, France
                   </span>{' '}
                   - we strive to add tangible value to your business,
@@ -90,11 +93,11 @@ export default function AboutPage() {
               </ScrollReveal>
               <ScrollReveal delay={300}>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-off-white)] px-3 py-1 text-xs font-semibold text-[var(--color-blue)]">
+                  <span className="inline-flex items-center gap-1.5 bg-sand px-3 py-1 text-xs font-semibold text-navy">
                     {pinIcon}
                     HQ &mdash; Singapore
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-off-white)] px-3 py-1 text-xs font-semibold text-[var(--color-blue)]">
+                  <span className="inline-flex items-center gap-1.5 bg-sand px-3 py-1 text-xs font-semibold text-navy">
                     {pinIcon}
                     Singapore &amp; Paris, France
                   </span>
@@ -102,20 +105,23 @@ export default function AboutPage() {
               </ScrollReveal>
             </div>
             <div className="relative lg:col-span-5">
-              <div
-                className="pointer-events-none absolute -top-10 -right-10 h-72 w-72 rounded-full bg-[var(--color-periwinkle)]/25 blur-3xl"
-                aria-hidden="true"
-              />
               <ScrollReveal delay={200}>
-                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-xl">
-                  <Image
-                    src="/images/offshore-lift.jpg"
-                    alt="Heavy-lift crane operation on an offshore energy project"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
+                {/* Offset brass hairline frame behind the photo */}
+                <div className="relative">
+                  <div
+                    className="absolute -right-4 -top-4 h-full w-full border border-brass"
+                    aria-hidden="true"
                   />
+                  <div className="relative aspect-[3/4] overflow-hidden">
+                    <Image
+                      src="/images/offshore-lift.jpg"
+                      alt="Heavy-lift crane operation on an offshore energy project"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="img-duotone object-cover"
+                    />
+                  </div>
                 </div>
               </ScrollReveal>
             </div>
@@ -124,22 +130,23 @@ export default function AboutPage() {
       </section>
 
       {/* ── 2. Brand Promise ────────────────────────────── */}
-      <SectionWrapper background="accent">
+      <SectionWrapper background="navy">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollReveal>
-            <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
+            <span className="brass-rule mx-auto" aria-hidden="true" />
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
               What We Stand For
             </p>
           </ScrollReveal>
           <ScrollReveal delay={100}>
-            <h2 className="mt-6 font-display text-3xl font-bold leading-tight md:text-4xl lg:text-5xl">
-              <span className="text-[var(--color-blue)]">Reliability</span>,{' '}
-              <span className="text-[var(--color-blue)]">Reactivity</span>, and{' '}
-              <span className="text-[var(--color-blue)]">Responsiveness</span>.
+            <h2 className={`mt-6 text-3xl leading-snug md:text-4xl lg:text-5xl ${headingStyle}`}>
+              <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Reliability</span>,{' '}
+              <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Reactivity</span>, and{' '}
+              <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Responsiveness</span>.
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={200}>
-            <p className="mt-8 text-base leading-relaxed text-[var(--color-text-body)] md:text-lg">
+            <p className="mt-8 text-base leading-relaxed md:text-lg">
               Partnering with Riviera Marine Solution means more than engaging
               a niche advisory&mdash;it means entrusting a team that is fully
               invested in your success, delivering solutions that drive
@@ -150,14 +157,13 @@ export default function AboutPage() {
       </SectionWrapper>
 
       {/* ── 3. Who We Work With ─────────────────────────── */}
-      <SectionWrapper background="white">
+      <SectionWrapper background="base">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollReveal>
-            <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
-              Our Network
-            </p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl lg:text-5xl">
-              Who We Work With
+            <span className="brass-rule mx-auto" aria-hidden="true" />
+            <p className="eyebrow mt-5">Our Network</p>
+            <h2 className={`mt-4 text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
+              Who We Work With.
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={100}>
@@ -172,7 +178,7 @@ export default function AboutPage() {
               {partnerTypes.map((partner) => (
                 <span
                   key={partner}
-                  className="rounded-full border border-[var(--color-grey-100)] bg-[var(--color-off-white)] px-5 py-2.5 text-sm font-semibold text-[var(--color-blue)]"
+                  className="border border-hairline bg-stone px-5 py-2.5 text-sm font-semibold text-navy"
                 >
                   {partner}
                 </span>
@@ -183,13 +189,12 @@ export default function AboutPage() {
       </SectionWrapper>
 
       {/* ── 4. Global Reach ─────────────────────────────── */}
-      <SectionWrapper background="off-white" wide>
+      <SectionWrapper background="stone" wide>
         <ScrollReveal>
-          <p className="text-center text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
-            Where We Operate
-          </p>
-          <h2 className="mt-4 text-center font-display text-3xl font-bold md:text-4xl lg:text-5xl">
-            Global Reach
+          <span className="brass-rule mx-auto" aria-hidden="true" />
+          <p className="eyebrow mt-5 text-center">Where We Operate</p>
+          <h2 className={`mt-4 text-center text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
+            Global Reach.
           </h2>
         </ScrollReveal>
         <ScrollReveal delay={100}>
@@ -199,10 +204,10 @@ export default function AboutPage() {
         </ScrollReveal>
         <ScrollReveal delay={200}>
           <div className="mx-auto mt-8 grid max-w-3xl gap-6 sm:grid-cols-2">
-            <div className="rounded-xl border border-[var(--color-grey-100)] bg-white p-6">
+            <div className="border border-hairline bg-ivory p-6">
               <div className="flex items-center gap-2">
                 <h3 className="font-display text-lg font-bold">Singapore</h3>
-                <span className="rounded bg-[var(--color-blue)] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white">
+                <span className="bg-navy px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-ivory">
                   HQ
                 </span>
               </div>
@@ -213,12 +218,12 @@ export default function AboutPage() {
               </p>
               <a
                 href="tel:+6588302558"
-                className="mt-2 inline-block text-sm font-semibold text-[var(--color-blue-royal)] hover:underline"
+                className="mt-2 inline-block text-sm font-semibold text-brass-deep hover:underline"
               >
                 +65 8830 2558
               </a>
             </div>
-            <div className="rounded-xl border border-[var(--color-grey-100)] bg-white p-6">
+            <div className="border border-hairline bg-ivory p-6">
               <h3 className="font-display text-lg font-bold">Paris</h3>
               <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-body)]">
                 Paris, France
@@ -229,11 +234,13 @@ export default function AboutPage() {
       </SectionWrapper>
 
       {/* ── 5. CTA ──────────────────────────────────────── */}
-      <SectionWrapper background="white">
+      <SectionWrapper background="base">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollReveal>
-            <h2 className="font-display text-3xl font-bold md:text-4xl lg:text-5xl">
-              Connect with Industry Experts
+            <span className="brass-rule mx-auto" aria-hidden="true" />
+            <h2 className={`mt-6 text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
+              Connect with Industry{' '}
+              <span className="text-brass">Experts.</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={100}>

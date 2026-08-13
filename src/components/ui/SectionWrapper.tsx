@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-type SectionBackground = 'white' | 'off-white' | 'accent' | 'dark';
+type SectionBackground = 'base' | 'stone' | 'navy';
 
 interface SectionWrapperProps {
   background?: SectionBackground;
@@ -11,15 +11,14 @@ interface SectionWrapperProps {
 }
 
 const bgStyles: Record<SectionBackground, string> = {
-  white: 'bg-white',
-  'off-white': 'bg-[var(--color-off-white)]',
-  // Ice→mist tint — the one accent band per page; ink text stays readable
-  accent: 'bg-[linear-gradient(180deg,#F2F3FE_0%,#E7EAFB_100%)]',
-  dark: 'bg-[var(--color-blue-deep)] text-white',
+  base: 'bg-ivory',
+  stone: 'bg-stone',
+  // Full-bleed navy band — data-surface flips heading colors via globals.css
+  navy: 'bg-navy text-[var(--color-text-on-dark-muted)]',
 };
 
 export function SectionWrapper({
-  background = 'white',
+  background = 'base',
   className = '',
   children,
   id,
@@ -30,6 +29,7 @@ export function SectionWrapper({
   return (
     <section
       id={id}
+      data-surface={background === 'navy' ? 'navy' : undefined}
       className={`relative py-12 sm:py-16 md:py-20 ${bgStyles[background]} ${className}`}
     >
       <div className={`mx-auto px-6 sm:px-8 lg:px-12 ${containerWidth}`}>

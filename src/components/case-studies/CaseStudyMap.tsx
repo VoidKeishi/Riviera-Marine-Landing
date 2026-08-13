@@ -16,9 +16,9 @@ const MapComponent = dynamic(() => import('./CaseStudyMapInner'), {
 
 function MapSkeleton() {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[#e8ecf0]">
+    <div className="flex h-full w-full items-center justify-center bg-sand">
       <div className="flex flex-col items-center gap-3">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[rgba(50,35,214,0.15)] border-t-[var(--color-blue-royal)]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[rgba(184,148,90,0.25)] border-t-navy" />
         <span className="text-sm font-sans text-[var(--color-text-muted)]">
           Loading map…
         </span>

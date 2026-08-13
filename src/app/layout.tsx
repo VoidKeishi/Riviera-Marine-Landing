@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Merriweather, Manrope } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import "./globals.css";
 
-const merriweather = Merriweather({
+/* Variable fonts — full wght axis by default; Archivo also loads the
+   wdth axis (62–125) for the `font-stretch-expanded` Wordmark logotype
+   (headlines stay normal width — client found Expanded too wide). */
+const archivo = Archivo({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-merriweather",
-  weight: ["400", "700", "900"],
+  variable: "--font-archivo",
+  axes: ["wdth"],
 });
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-manrope",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -68,7 +70,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${merriweather.variable} ${manrope.variable} antialiased`}
+        className={`${archivo.variable} ${inter.variable} antialiased`}
       >
         <Header />
         <div id="main-content">

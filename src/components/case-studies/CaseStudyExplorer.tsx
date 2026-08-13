@@ -33,7 +33,7 @@ export interface CaseStudy {
 
 function LocationPill({ location }: { location: string }) {
   return (
-    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-off-white)] px-3 py-1 text-xs font-semibold text-[var(--color-blue)]">
+    <span className="inline-flex w-fit items-center gap-1.5 bg-sand px-3 py-1 text-xs font-semibold text-navy">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -63,7 +63,7 @@ function StudyOutcome({ study, dense }: { study: CaseStudy; dense?: boolean }) {
     <div className={dense ? 'space-y-2.5' : 'space-y-3'}>
       {blocks.map((block) => (
         <div key={block.label}>
-          <p className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[var(--color-blue-royal)]">
+          <p className="text-[10px] font-sans font-semibold uppercase tracking-wider text-brass-deep">
             {block.label}
           </p>
           <p
@@ -106,7 +106,7 @@ export function CaseStudyExplorer({ studies }: CaseStudyExplorerProps) {
         {studies.map((study) => (
           <div
             key={study.id}
-            className="rounded-xl border border-[var(--color-grey-100)] bg-white p-6 shadow-[0_1px_3px_rgba(11,7,51,0.06)]"
+            className="border border-hairline bg-ivory p-6 shadow-[0_1px_3px_rgba(7,26,43,0.06)]"
           >
             <LocationPill location={study.location} />
             <h3 className="mt-3 font-display text-lg font-bold leading-snug">
@@ -124,7 +124,7 @@ export function CaseStudyExplorer({ studies }: CaseStudyExplorerProps) {
                 <dd>{study.equipment}</dd>
               </div>
             </dl>
-            <div className="mt-4 border-t border-[var(--color-grey-100)] pt-4">
+            <div className="mt-4 border-t border-hairline pt-4">
               <StudyOutcome study={study} />
             </div>
           </div>
@@ -135,7 +135,7 @@ export function CaseStudyExplorer({ studies }: CaseStudyExplorerProps) {
           initialises inside a hidden / zero-size container */}
       {isDesktop && (
         <div
-          className="relative h-[560px] overflow-hidden rounded-xl border border-[var(--color-grey-100)] bg-[#e8ecf0] shadow-[0_4px_24px_-4px_rgba(11,7,51,0.08)] lg:h-[620px]"
+          className="relative h-[560px] overflow-hidden border border-hairline bg-sand shadow-[0_4px_24px_-4px_rgba(7,26,43,0.08)] lg:h-[620px]"
           role="application"
           aria-label="Interactive map of case study locations — use the legend to view each study's details"
         >
@@ -152,10 +152,10 @@ export function CaseStudyExplorer({ studies }: CaseStudyExplorerProps) {
           <div className="pointer-events-none absolute inset-0 z-[1000]">
             {/* Bottom-left: study detail card */}
             {selected && (
-              <div className="pointer-events-auto absolute bottom-4 left-4 max-h-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-lg">
+              <div className="pointer-events-auto absolute bottom-4 left-4 max-h-[calc(100%-2rem)] max-w-md overflow-y-auto">
                 <div
                   key={selected.id}
-                  className="rounded-lg border border-[var(--color-grey-100)] bg-white/92 p-5 shadow-lg backdrop-blur-md"
+                  className="border border-hairline bg-ivory/92 p-5 shadow-lg backdrop-blur-md"
                   style={
                     prefersReducedMotion
                       ? undefined
@@ -179,7 +179,7 @@ export function CaseStudyExplorer({ studies }: CaseStudyExplorerProps) {
                     </dt>
                     <dd>{selected.equipment}</dd>
                   </dl>
-                  <div className="mt-3 border-t border-[var(--color-grey-100)] pt-3">
+                  <div className="mt-3 border-t border-hairline pt-3">
                     <StudyOutcome study={selected} dense />
                   </div>
                 </div>
@@ -188,8 +188,8 @@ export function CaseStudyExplorer({ studies }: CaseStudyExplorerProps) {
 
             {/* Bottom-right: legend selector */}
             <div className="pointer-events-auto absolute bottom-4 right-4">
-              <div className="overflow-hidden rounded-lg border border-[var(--color-grey-100)] bg-white/90 shadow-lg backdrop-blur-md">
-                <div className="border-b border-[var(--color-grey-100)] bg-[var(--color-off-white)]/60 px-3 py-1.5">
+              <div className="overflow-hidden border border-hairline bg-ivory/90 shadow-lg backdrop-blur-md">
+                <div className="border-b border-hairline bg-stone/60 px-3 py-1.5">
                   <span className="text-[9px] font-sans font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                     Case Studies
                   </span>
@@ -201,18 +201,18 @@ export function CaseStudyExplorer({ studies }: CaseStudyExplorerProps) {
                       <button
                         key={study.id}
                         onClick={() => handleSelect(study)}
-                        className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-sans transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus:bg-[var(--color-blue-royal)]/5 ${
+                        className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-sans transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus:bg-navy/5 ${
                           isSelected
-                            ? 'bg-[var(--color-blue-royal)]/8 font-semibold text-[var(--color-blue-royal)]'
-                            : 'text-[var(--color-text-body)] hover:bg-[var(--color-off-white)] hover:text-[var(--color-text-primary)]'
+                            ? 'bg-navy/8 font-semibold text-navy'
+                            : 'text-[var(--color-text-body)] hover:bg-stone hover:text-[var(--color-text-primary)]'
                         }`}
                         aria-pressed={isSelected}
                       >
                         <span
                           className={`h-2 w-2 flex-shrink-0 rounded-full transition-all duration-300 ${
                             isSelected
-                              ? 'bg-[var(--color-blue-royal)] shadow-[0_0_0_2px_rgba(50,35,214,0.2)]'
-                              : 'bg-[var(--color-periwinkle)]/60'
+                              ? 'bg-navy shadow-[0_0_0_2px_rgba(184,148,90,0.35)]'
+                              : 'bg-brass/60'
                           }`}
                         />
                         <span className="max-w-[200px] truncate">{study.title}</span>

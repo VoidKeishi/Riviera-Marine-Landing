@@ -71,20 +71,22 @@ const caseStudies: CaseStudy[] = [
   },
 ];
 
+const headingStyle =
+  'font-display font-bold uppercase tracking-[0.02em]';
+
 export default function CaseStudiesPage() {
   return (
     <>
       {/* ── 1. Hero ─────────────────────────────────────── */}
-      <section className="bg-white pt-28 pb-12 md:pt-40 md:pb-16">
+      <section className="bg-ivory pt-28 pb-12 md:pt-40 md:pb-16">
         <div className="mx-auto max-w-3xl px-6 text-center sm:px-8 lg:px-12">
           <ScrollReveal>
-            <p className="text-sm font-sans font-semibold uppercase tracking-widest text-[var(--color-blue-royal)]">
-              Track Record
-            </p>
+            <span className="brass-rule mx-auto" aria-hidden="true" />
+            <p className="eyebrow mt-5">Track Record</p>
           </ScrollReveal>
           <ScrollReveal delay={100}>
-            <h1 className="mt-4 font-display text-4xl font-bold md:text-5xl lg:text-6xl">
-              Case Studies
+            <h1 className={`mt-4 text-4xl md:text-5xl lg:text-6xl ${headingStyle}`}>
+              Case <span className="text-brass">Studies.</span>
             </h1>
             <p className="mt-4 text-lg text-[var(--color-text-body)] md:text-xl">
               Selected Project Experience
@@ -94,18 +96,20 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* ── 2. Interactive map / stacked cards ──────────── */}
-      <SectionWrapper background="off-white" wide>
+      <SectionWrapper background="stone" wide>
         <ScrollReveal>
           <CaseStudyExplorer studies={caseStudies} />
         </ScrollReveal>
       </SectionWrapper>
 
       {/* ── 3. CTA ──────────────────────────────────────── */}
-      <SectionWrapper background="white">
+      <SectionWrapper background="base">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollReveal>
-            <h2 className="font-display text-3xl font-bold md:text-4xl lg:text-5xl">
-              Connect with Industry Experts
+            <span className="brass-rule mx-auto" aria-hidden="true" />
+            <h2 className={`mt-6 text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
+              Connect with Industry{' '}
+              <span className="text-brass">Experts.</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={100}>

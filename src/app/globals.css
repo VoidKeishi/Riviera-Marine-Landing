@@ -2,41 +2,39 @@
 
 /* ============================================
    Riviera Marine — CSS Custom Properties
-   Source: DESIGN_GUIDELINE.md ("more white, less blue")
+   Theme: "Navy & Brass" (client mood board, Strategy 2026)
+   Source: DESIGN_GUIDELINE.md
    ============================================ */
 
 :root {
-  /* --- Primary Brand — "Ultramarine & Ice" ---
-     One blue family (hue ~247°) derived from the logo blue; deliberately
-     no cyan/azure so the site reads distinct from Riviera Energy. */
-  --color-blue-deep: #0B0733; /* ink-indigo — footer, dark surfaces */
-  --color-blue: #130390; /* sampled from the live-site logo PNG — confirm exact hex with client */
-  --color-blue-mid: #2313B8; /* hover step for solid CTAs */
-  --color-blue-royal: #3223D6; /* interactive text: eyebrows, links, icons (~8.9:1 on white) */
-  --color-periwinkle: #8E96F3; /* decorative only (glows, on-dark hovers) — never text on white */
+  /* --- Navy family (primary #071A2B from client mood board) --- */
+  --color-navy: #071A2B; /* dark bands, footer, primary buttons, headings on light */
+  --color-navy-soft: #0E2A40; /* hover step for navy fills; raised surfaces on navy */
+  --color-navy-deep: #04111D; /* footer bottom bar, popup tips, deepest shadows */
+
+  /* --- Brass family (accent #B8945A from client mood board) ---
+     Base brass fails AA for small text on ivory (~2.9:1) — restrict it to
+     rules, icons, stars and display-size words; small brass text uses brass-deep. */
+  --color-brass: #b8945a; /* rules, line icons, stars, display words; 5.9:1 on navy */
+  --color-brass-deep: #85683c; /* small brass text on light — eyebrows, tracked links (AA) */
+  --color-brass-light: #cba76b; /* hover step; on-navy link hovers */
+
+  /* --- Warm neutrals (derived from base #F7F6F2) --- */
+  --color-ivory: #f7f6f2; /* page background */
+  --color-stone: #efece5; /* alternating sections, cards-on-ivory */
+  --color-sand: #e5e1d6; /* icon chips, deep panels, map loading bg */
+  --color-hairline: #dad5c8; /* borders, horizontal/vertical dividers */
 
   /* --- Accent --- */
-  --color-star: #FACC15; /* Client Feedback rating stars */
+  --color-star: var(--color-brass); /* Client Feedback rating stars */
 
-  /* --- Whites (layered, cool) --- */
-  --color-white: #FFFFFF;
-  --color-snow: #FAFBFF; /* barely-there cool white */
-  --color-off-white: #F1F3FC; /* "ice" — alternating sections */
-  --color-mist: #E7EAFB; /* accent band bottom stop */
-
-  /* --- Neutrals (cooled toward the blue family) --- */
-  --color-grey-100: #ECEFF9;
-  --color-grey-200: #E5E7EB;
-  --color-grey-300: #D9DEF0;
-  --color-grey-500: #818BA6;
-  --color-ink: #0F172A;
-
-  /* --- Semantic --- */
-  --color-text-primary: #0F172A;
-  --color-text-body: #334155;
-  --color-text-muted: #818BA6;
-  --color-text-on-dark: #FFFFFF;
-  --color-text-on-dark-muted: #C9CEEA;
+  /* --- Semantic text --- */
+  --color-graphite: #33383d; /* body text (#33383D from client mood board) */
+  --color-text-primary: var(--color-navy);
+  --color-text-body: var(--color-graphite);
+  --color-text-muted: #6b7076; /* secondary text only (~4.6:1 on ivory) */
+  --color-text-on-dark: #f7f6f2;
+  --color-text-on-dark-muted: #a9b4bd; /* ~8:1 on navy */
 
   /* --- Motion (from DESIGN_GUIDELINE.md) --- */
   --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
@@ -54,19 +52,21 @@
 
 @theme inline {
   /* --- Font families (from next/font CSS variables) --- */
-  --font-display: var(--font-merriweather);
-  --font-sans: var(--font-manrope);
-  /* --- Brand colors mapped to Tailwind --- */
-  --color-blue-deep: var(--color-blue-deep);
-  --color-blue: var(--color-blue);
-  --color-blue-mid: var(--color-blue-mid);
-  --color-blue-royal: var(--color-blue-royal);
-  --color-periwinkle: var(--color-periwinkle);
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-inter);
+  /* --- Brand colors mapped to Tailwind utilities --- */
+  --color-navy: var(--color-navy);
+  --color-navy-soft: var(--color-navy-soft);
+  --color-navy-deep: var(--color-navy-deep);
+  --color-brass: var(--color-brass);
+  --color-brass-deep: var(--color-brass-deep);
+  --color-brass-light: var(--color-brass-light);
+  --color-ivory: var(--color-ivory);
+  --color-stone: var(--color-stone);
+  --color-sand: var(--color-sand);
+  --color-hairline: var(--color-hairline);
+  --color-graphite: var(--color-graphite);
   --color-star: var(--color-star);
-  --color-ink: var(--color-ink);
-  --color-snow: var(--color-snow);
-  --color-off-white: var(--color-off-white);
-  --color-mist: var(--color-mist);
 }
 
 /* ============================================
@@ -75,13 +75,19 @@
 
 @layer base {
   body {
-    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
     color: var(--color-text-body);
-    background: var(--color-white);
+    background: var(--color-ivory);
   }
 
   h1, h2, h3, h4, h5, h6 {
     color: var(--color-text-primary);
+  }
+
+  /* Navy full-bleed bands set data-surface="navy" (SectionWrapper) so
+     headings inside don't need per-instance overrides. */
+  [data-surface="navy"] :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--color-ivory);
   }
 }
 
@@ -89,13 +95,38 @@
    Utility Classes
    ============================================ */
 
-/* Quiet in-family text gradient — occasional hero emphasis only.
-   (Gradient button fills are retired — primary CTAs are solid blue.) */
-.brand-gradient-text {
-  background: linear-gradient(90deg, #130390, #4133E0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Mood-board signature: short brass bar above section headings.
+   Center with mx-auto at call sites when the heading is centered. */
+.brass-rule {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--color-brass);
+}
+
+/* Small uppercase tracked label above headings ("eyebrow").
+   On navy surfaces override with text-brass-light. */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-brass-deep);
+}
+
+/* Tracked uppercase link style — "LEARN MORE →".
+   Pair with group-hover:translate-x-1 on the arrow at call sites. */
+.link-tracked {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass-deep);
+}
+
+/* Monochrome-toward-brass treatment for industrial photography. */
+.img-duotone {
+  filter: grayscale(1) sepia(0.35) saturate(0.75) hue-rotate(-8deg) contrast(1.05);
 }
 
 @keyframes fadeIn {
@@ -145,7 +176,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 2.5px solid rgba(50, 35, 214, 0.4);
+  border: 2.5px solid rgba(184, 148, 90, 0.45);
   animation: rm-marker-pulse 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
@@ -153,8 +184,8 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--color-blue, #130390);
-  box-shadow: 0 0 0 4px rgba(50, 35, 214, 0.25), 0 0 24px 4px rgba(50, 35, 214, 0.4);
+  background: var(--color-navy, #071A2B);
+  box-shadow: 0 0 0 4px rgba(184, 148, 90, 0.3), 0 0 24px 4px rgba(184, 148, 90, 0.35);
   position: relative;
   z-index: 2;
 }
@@ -164,7 +195,7 @@
   top: -24px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--color-blue, #130390);
+  background: var(--color-navy, #071A2B);
   color: white;
   font-size: 10px;
   font-weight: 700;
@@ -173,7 +204,7 @@
   letter-spacing: 0.5px;
   white-space: nowrap;
   z-index: 3;
-  box-shadow: 0 2px 8px rgba(19, 3, 144, 0.45);
+  box-shadow: 0 2px 8px rgba(7, 26, 43, 0.45);
 }
 
 @keyframes rm-marker-pulse {
@@ -194,39 +225,39 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(142, 150, 243, 0.35);
+  background: rgba(184, 148, 90, 0.3);
   transition: all 300ms ease;
 }
 
 .rm-marker--region:hover .rm-marker__glow {
   transform: scale(1.5);
-  background: rgba(142, 150, 243, 0.45);
+  background: rgba(184, 148, 90, 0.4);
 }
 
 .rm-marker__dot--region {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--color-blue-royal, #3223D6);
-  box-shadow: 0 0 0 3px rgba(50, 35, 214, 0.2), 0 0 14px 2px rgba(142, 150, 243, 0.35);
+  background: var(--color-brass, #b8945a);
+  box-shadow: 0 0 0 3px rgba(7, 26, 43, 0.12), 0 0 14px 2px rgba(184, 148, 90, 0.35);
   position: relative;
   z-index: 2;
   transition: all 300ms ease;
 }
 
 .rm-marker--region:hover .rm-marker__dot--region {
-  box-shadow: 0 0 0 4px rgba(50, 35, 214, 0.3), 0 0 20px 4px rgba(142, 150, 243, 0.45);
+  box-shadow: 0 0 0 4px rgba(7, 26, 43, 0.18), 0 0 20px 4px rgba(184, 148, 90, 0.45);
   transform: scale(1.2);
 }
 
 /* ── Popups ── */
 
 .rm-popup .leaflet-popup-content-wrapper {
-  background: rgba(11, 7, 51, 0.95);
+  background: rgba(7, 26, 43, 0.96);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(142, 150, 243, 0.3);
+  border: 1px solid rgba(184, 148, 90, 0.35);
   border-radius: 10px;
-  box-shadow: 0 12px 40px -8px rgba(11, 7, 51, 0.45);
+  box-shadow: 0 12px 40px -8px rgba(4, 17, 29, 0.5);
   padding: 0;
 }
 
@@ -236,7 +267,7 @@
 }
 
 .rm-popup .leaflet-popup-tip {
-  background: rgba(11, 7, 51, 0.95);
+  background: rgba(7, 26, 43, 0.96);
   border: none;
   box-shadow: none;
 }
@@ -257,7 +288,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 .rm-popup__header {
@@ -275,8 +306,8 @@
 .rm-popup__hq-tag {
   font-size: 10px;
   font-weight: 700;
-  color: var(--color-periwinkle, #8E96F3);
-  background: rgba(142, 150, 243, 0.15);
+  color: var(--color-brass-light, #cba76b);
+  background: rgba(184, 148, 90, 0.18);
   padding: 1px 6px;
   border-radius: 3px;
   letter-spacing: 0.3px;
@@ -285,7 +316,7 @@
 .rm-popup__label {
   font-size: 11px;
   font-weight: 500;
-  color: rgba(142, 150, 243, 0.9);
+  color: rgba(203, 167, 107, 0.9);
   text-transform: uppercase;
   letter-spacing: 0.6px;
 }
@@ -334,29 +365,29 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(142, 150, 243, 0.35);
+  background: rgba(184, 148, 90, 0.3);
   transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rm-cs-marker:hover .rm-cs-marker__glow {
   transform: scale(1.6);
-  background: rgba(142, 150, 243, 0.45);
+  background: rgba(184, 148, 90, 0.4);
 }
 
 .rm-cs-marker__dot {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--color-blue-royal, #3223D6);
-  box-shadow: 0 0 0 3px rgba(50, 35, 214, 0.2), 0 2px 8px 2px rgba(50, 35, 214, 0.25);
+  background: var(--color-brass, #b8945a);
+  box-shadow: 0 0 0 3px rgba(7, 26, 43, 0.12), 0 2px 8px 2px rgba(184, 148, 90, 0.25);
   position: relative;
   z-index: 2;
   transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rm-cs-marker:hover .rm-cs-marker__dot {
-  background: var(--color-blue, #130390);
-  box-shadow: 0 0 0 4px rgba(50, 35, 214, 0.3), 0 2px 14px 4px rgba(142, 150, 243, 0.45);
+  background: var(--color-navy, #071A2B);
+  box-shadow: 0 0 0 4px rgba(7, 26, 43, 0.18), 0 2px 14px 4px rgba(184, 148, 90, 0.45);
   transform: scale(1.15);
 }
 
@@ -367,15 +398,15 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 2px solid rgba(50, 35, 214, 0.45);
+  border: 2px solid rgba(184, 148, 90, 0.5);
   animation: rm-cs-ring-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .rm-cs-marker__dot--selected {
   width: 18px;
   height: 18px;
-  background: var(--color-blue, #130390);
-  box-shadow: 0 0 0 4px rgba(50, 35, 214, 0.25), 0 2px 16px 4px rgba(142, 150, 243, 0.5);
+  background: var(--color-navy, #071A2B);
+  box-shadow: 0 0 0 4px rgba(184, 148, 90, 0.3), 0 2px 16px 4px rgba(203, 167, 107, 0.5);
 }
 
 @keyframes rm-cs-ring-pulse {
@@ -393,15 +424,15 @@
 
 .rm-cs-map .leaflet-control-zoom {
   border: none !important;
-  box-shadow: 0 2px 10px rgba(11, 7, 51, 0.1) !important;
+  box-shadow: 0 2px 10px rgba(7, 26, 43, 0.12) !important;
   border-radius: 8px !important;
   overflow: hidden;
 }
 
 .rm-cs-map .leaflet-control-zoom a {
   background: rgba(255, 255, 255, 0.92) !important;
-  color: var(--color-blue-deep, #0B0733) !important;
-  border-bottom: 1px solid rgba(11, 7, 51, 0.06) !important;
+  color: var(--color-navy, #071A2B) !important;
+  border-bottom: 1px solid rgba(7, 26, 43, 0.08) !important;
   width: 34px !important;
   height: 34px !important;
   line-height: 34px !important;
@@ -409,7 +440,7 @@
   transition: background 200ms ease;
 }
 .rm-cs-map .leaflet-control-zoom a:hover {
-  background: rgba(50, 35, 214, 0.08) !important;
+  background: rgba(184, 148, 90, 0.12) !important;
 }
 
 /* ============================================

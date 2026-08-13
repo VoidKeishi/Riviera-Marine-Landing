@@ -97,7 +97,7 @@ export default function CaseStudyMapInner({
       scrollWheelZoom={false}
       zoomControl={false}
       attributionControl={false}
-      style={{ width: '100%', height: '100%', background: '#e8ecf0' }}
+      style={{ width: '100%', height: '100%', background: '#E5E1D6' }}
       className="rm-cs-map"
       minZoom={2}
       maxZoom={12}

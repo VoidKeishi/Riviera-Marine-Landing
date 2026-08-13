@@ -60,21 +60,18 @@ export function StatCard({ label, value, prefix = '', suffix = '', unit }: StatC
   const displayCount = prefersReducedMotion ? value : animatedCount;
 
   return (
-    <div
-      ref={ref}
-      className="flex h-full flex-col rounded-xl border border-[var(--color-grey-100)] bg-white p-6 sm:p-8 transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-1 hover:shadow-lg"
-    >
-      <p className="text-base font-sans font-semibold text-[var(--color-text-primary)]">
-        {label}
-      </p>
-      <p className="mt-auto pt-8 text-right font-display text-5xl md:text-6xl font-bold leading-none text-[var(--color-ink)]">
+    <div ref={ref} className="flex h-full flex-col px-2 py-6 md:px-6">
+      <span className="brass-rule w-6" aria-hidden="true" />
+      <p className="mt-5 font-display text-4xl font-bold leading-none text-navy sm:text-5xl">
         {prefix}
         {displayCount}
         {suffix}
       </p>
-      <div className="mt-4 border-b border-[var(--color-grey-300)]" />
-      <p className="mt-2 text-right text-sm text-[var(--color-text-muted)]">
+      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-brass-deep">
         {unit}
+      </p>
+      <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+        {label}
       </p>
     </div>
   );

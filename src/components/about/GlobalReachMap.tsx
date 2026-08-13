@@ -9,9 +9,9 @@ const MapComponent = dynamic(() => import('./GlobalReachMapInner'), {
 
 function MapSkeleton() {
   return (
-    <div className="w-full h-[300px] md:h-[520px] lg:h-[580px] rounded-xl bg-[#e8ecf0] flex items-center justify-center">
+    <div className="w-full h-[300px] md:h-[520px] lg:h-[580px] bg-sand flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
-        <div className="w-8 h-8 rounded-full border-2 border-[rgba(50,35,214,0.15)] border-t-[var(--color-blue-royal)] animate-spin" />
+        <div className="w-8 h-8 rounded-full border-2 border-[rgba(184,148,90,0.25)] border-t-navy animate-spin" />
         <span className="text-sm font-sans text-[var(--color-text-muted)]">
           Loading map…
         </span>
@@ -22,7 +22,7 @@ function MapSkeleton() {
 
 export function GlobalReachMap() {
   return (
-    <div className="w-full h-[300px] md:h-[520px] lg:h-[580px] rounded-xl overflow-hidden border border-[rgba(50,35,214,0.12)]">
+    <div className="w-full h-[300px] md:h-[520px] lg:h-[580px] overflow-hidden border border-hairline">
       <MapComponent />
     </div>
   );

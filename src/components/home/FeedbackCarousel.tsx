@@ -48,7 +48,7 @@ const testimonials: Testimonial[] = [
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <figure className="flex w-[85vw] max-w-[380px] flex-shrink-0 flex-col rounded-xl border border-[var(--color-grey-100)] bg-white p-6 sm:w-[420px] sm:max-w-none sm:p-8">
+    <figure className="flex w-[85vw] max-w-[380px] flex-shrink-0 flex-col rounded-none border border-hairline bg-ivory p-6 sm:w-[420px] sm:max-w-none sm:p-8">
       <StarRating rating={testimonial.rating} />
       <blockquote className="mt-5 flex-grow text-[15px] leading-relaxed text-[var(--color-text-body)]">
         &ldquo;{testimonial.quote}&rdquo;
@@ -64,7 +64,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         </div>
         {testimonial.logo && (
           <>
-            <div className="h-9 w-px bg-[var(--color-grey-300)]" aria-hidden="true" />
+            <div className="h-9 w-px bg-hairline" aria-hidden="true" />
             <Image
               src={testimonial.logo.src}
               alt={testimonial.logo.alt}

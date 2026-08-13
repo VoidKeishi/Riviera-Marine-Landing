@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+type ButtonVariant = 'primary' | 'secondary' | 'brass' | 'outline-light';
 
 interface ButtonBaseProps {
   variant?: ButtonVariant;
@@ -16,27 +16,35 @@ type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary: [
-    'bg-[var(--color-blue)] text-white font-semibold',
-    'shadow-[0_4px_14px_-3px_rgba(19,3,144,0.35)]',
-    'hover:bg-[var(--color-blue-mid)] hover:shadow-[0_6px_20px_-3px_rgba(19,3,144,0.45)]',
+    'bg-navy text-ivory font-semibold',
+    'shadow-[0_4px_14px_-3px_rgba(7,26,43,0.35)]',
+    'hover:bg-navy-soft hover:shadow-[0_6px_20px_-3px_rgba(7,26,43,0.45)]',
     'active:scale-[0.98]',
   ].join(' '),
   secondary: [
-    'border-2 border-[var(--color-blue)] text-[var(--color-blue)]',
-    'hover:bg-[var(--color-blue)]/8',
+    'border border-navy text-navy',
+    'hover:bg-navy/5',
   ].join(' '),
-  ghost: [
-    'bg-white/8 border border-white/20 text-white',
-    'hover:bg-white/15',
+  // Brass fill — the CTA for navy bands and the photo hero
+  brass: [
+    'bg-brass text-navy font-semibold',
+    'hover:bg-brass-light',
+    'active:scale-[0.98]',
+  ].join(' '),
+  // Ivory outline — secondary CTA on navy bands / the photo hero
+  'outline-light': [
+    'border border-ivory/60 text-ivory',
+    'hover:border-ivory hover:bg-ivory/10',
+    'focus-visible:ring-brass-light focus-visible:ring-offset-0',
   ].join(' '),
 };
 
 const baseStyles = [
   'inline-flex items-center justify-center',
-  'rounded-lg px-8 py-3.5',
-  'text-sm font-sans font-semibold',
+  'rounded-none px-8 py-3.5',
+  'text-xs sm:text-sm font-sans font-semibold uppercase tracking-[0.12em]',
   'transition-all duration-[var(--duration-base)]',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)] focus-visible:ring-offset-2',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2',
 ].join(' ');
 
 export function Button({ variant = 'primary', className = '', children, ...props }: ButtonProps) {

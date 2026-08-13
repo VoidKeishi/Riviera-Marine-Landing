@@ -26,14 +26,14 @@ function validateEmail(email: string): boolean {
 }
 
 const inputBase = [
-  'w-full rounded-lg border bg-white px-4 py-3.5',
+  'w-full rounded-none border bg-white px-4 py-3.5',
   'text-base font-sans text-[var(--color-text-body)]',
-  'placeholder:text-[var(--color-grey-500)]',
-  'focus:outline-none focus:ring-2 focus:ring-[var(--color-blue-royal)] focus:ring-offset-2',
+  'placeholder:text-[var(--color-text-muted)]',
+  'focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2',
   'transition-colors duration-200',
 ].join(' ');
 
-const inputNormal = `${inputBase} border-[var(--color-grey-300)]`;
+const inputNormal = `${inputBase} border-hairline`;
 const inputError = `${inputBase} border-red-500`;
 
 const labelStyles =
@@ -94,7 +94,7 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-8 text-center">
+      <div className="rounded-none border border-emerald-200 bg-emerald-50 p-8 text-center">
         <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
           <svg
             viewBox="0 0 24 24"
@@ -115,7 +115,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="mt-6 text-sm font-sans font-semibold text-[var(--color-blue-royal)] hover:underline"
+          className="mt-6 text-sm font-sans font-semibold text-brass-deep hover:underline"
         >
           Send another message
         </button>
@@ -126,7 +126,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {status === 'error' && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4">
+        <div className="rounded-none border border-red-200 bg-red-50 p-4">
           <p className="text-sm font-sans text-red-700">
             Something went wrong. Please try again or email us directly.
           </p>
@@ -192,12 +192,13 @@ export function ContactForm() {
         disabled={status === 'submitting'}
         className={[
           'inline-flex items-center justify-center',
-          'rounded-lg px-8 py-3.5',
-          'text-sm font-sans font-semibold text-white',
-          'bg-[var(--color-blue)] hover:bg-[var(--color-blue-mid)]',
+          'rounded-none px-8 py-3.5',
+          'text-xs sm:text-sm font-sans font-semibold uppercase tracking-[0.12em] text-ivory',
+          'bg-navy hover:bg-navy-soft',
+          'shadow-[0_4px_14px_-3px_rgba(7,26,43,0.35)]',
           'active:scale-[0.98]',
           'transition-all duration-[var(--duration-base)]',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-royal)] focus-visible:ring-offset-2',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2',
           'disabled:opacity-60 disabled:cursor-not-allowed',
         ].join(' ')}
       >
