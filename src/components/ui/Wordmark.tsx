@@ -1,26 +1,32 @@
-/* Text brand mark — the logo asset (public/logo.png) is dark-on-white and
-   unusable on navy surfaces or the photo hero, and the client's brand board
-   is typographic: "RIVIERA" wide caps over brass "MARINE SOLUTIONS". */
+import Image from 'next/image';
+
+/* The real Riviera Marine Solutions mark (client-supplied artwork, ref/logo/1.png).
+   The artwork's indigo #10008F is unreadable on navy surfaces and the photo hero,
+   so the same silhouette also ships filled with warm white — pick with `tone`. */
+
+/** Intrinsic size of the trimmed artwork. */
+const MARK_W = 356;
+const MARK_H = 99;
 
 interface WordmarkProps {
-  /** 'dark' = navy text for light surfaces; 'light' = ivory text for navy/photo */
+  /** 'dark' = indigo mark for light surfaces; 'light' = warm-white mark for navy/photo */
   tone?: 'dark' | 'light';
+  /** Header renders above the fold — opt into priority loading there. */
+  priority?: boolean;
+  /** Height utilities. Replaces the default rather than merging — Tailwind
+      cannot resolve two `h-*` classes in one string deterministically. */
   className?: string;
 }
 
-export function Wordmark({ tone = 'dark', className = '' }: WordmarkProps) {
-  const primary = tone === 'dark' ? 'text-navy' : 'text-ivory';
-
+export function Wordmark({ tone = 'dark', priority = false, className = '' }: WordmarkProps) {
   return (
-    <span className={`inline-flex flex-col leading-none ${className}`}>
-      <span
-        className={`font-display font-stretch-expanded text-2xl font-bold tracking-[0.08em] transition-colors duration-[var(--duration-base)] ${primary}`}
-      >
-        RIVIERA
-      </span>
-      <span className="mt-1 text-[0.55rem] font-semibold tracking-[0.35em] text-brass">
-        MARINE SOLUTIONS
-      </span>
-    </span>
+    <Image
+      src={tone === 'dark' ? '/logo-riviera.png' : '/logo-riviera-light.png'}
+      alt="Riviera Marine Solutions"
+      width={MARK_W}
+      height={MARK_H}
+      priority={priority}
+      className={`w-auto ${className || 'h-9 sm:h-10'}`}
+    />
   );
 }
