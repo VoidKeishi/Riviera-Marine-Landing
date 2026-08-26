@@ -115,7 +115,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="mt-6 text-sm font-sans font-semibold text-brass-deep hover:underline"
+          className="mt-6 text-sm font-sans font-semibold text-navy underline underline-offset-4 decoration-navy/30 hover:decoration-navy"
         >
           Send another message
         </button>

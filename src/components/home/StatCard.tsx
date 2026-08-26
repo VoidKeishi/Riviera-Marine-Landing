@@ -62,15 +62,15 @@ export function StatCard({ label, value, prefix = '', suffix = '', unit }: StatC
   return (
     <div ref={ref} className="flex h-full flex-col px-2 py-6 md:px-6">
       <span className="brass-rule w-6" aria-hidden="true" />
-      <p className="mt-5 font-display text-4xl font-bold leading-none text-navy sm:text-5xl">
+      <p className="stat-value mt-5 font-display text-4xl font-bold leading-none text-navy sm:text-5xl">
         {prefix}
         {displayCount}
         {suffix}
       </p>
-      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-brass-deep">
+      <p className="stat-unit mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-brass-deep">
         {unit}
       </p>
-      <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+      <p className="stat-label mt-1 text-sm text-[var(--color-text-muted)]">
         {label}
       </p>
     </div>

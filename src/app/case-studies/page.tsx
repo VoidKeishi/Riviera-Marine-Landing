@@ -10,12 +10,12 @@ import {
 export const metadata: Metadata = {
   title: 'Case Studies',
   description:
-    'Selected project experience from Riviera Marine Solutions — offshore containers, mooring buoys, and vessel support across Asia.',
+    'Selected project experience from Riviera Marine Solutions — offshore containers, mooring buoys, vessel support and time-critical lifting slings across Asia.',
   alternates: { canonical: '/case-studies' },
   openGraph: {
     title: 'Case Studies | Riviera Marine Solutions',
     description:
-      'Selected project experience from Riviera Marine Solutions — offshore containers, mooring buoys, and vessel support across Asia.',
+      'Selected project experience from Riviera Marine Solutions — offshore containers, mooring buoys, vessel support and time-critical lifting slings across Asia.',
     url: '/case-studies',
   },
 };
@@ -69,6 +69,25 @@ const caseStudies: CaseStudy[] = [
     valueAdd:
       'Riviera Marine has a sizeable inventory of Fenders (2.5, 3.3 & 4.5m) available for rental &/or purchase...Riviera provided cost-efficient options – rental as part of the berthing package',
   },
+  /* Added from the Strategy 2026 brief (p5, "SOLVE / In Action"). Copy verbatim;
+     the coordinates are indicative of the Yunlin offshore wind field in the
+     Taiwan Strait — the brief names the project, not a position. */
+  {
+    id: 'owf-yulin-lifting-slings',
+    title: 'OWF Yulin – Time-Critical Lifting Slings',
+    location: 'Offshore Wind, Yulin, Taiwan',
+    coordinates: [23.75, 120.05],
+    mapZoom: 8,
+    client: 'Skyborn Renewables (introduced via TotalEnergies)',
+    equipment:
+      '10 × custom-manufactured lifting slings, 20M – 28M EWL, 1,400–4,200T MBL',
+    problem:
+      'The requirement came at year-end, when manufacturing capacity and lead times were under pressure.',
+    solution:
+      'Working closely with specialist partners, Riviera aligned the technical requirements, secured production capacity and maintained execution through the holiday period.',
+    valueAdd:
+      'Ten project-specific slings were manufactured across a highly compressed year-end schedule — precisely matched to the technical requirements and delivered to support project continuity.',
+  },
 ];
 
 const headingStyle =
@@ -86,7 +105,7 @@ export default function CaseStudiesPage() {
           </ScrollReveal>
           <ScrollReveal delay={100}>
             <h1 className={`mt-4 text-4xl md:text-5xl lg:text-6xl ${headingStyle}`}>
-              Case <span className="text-brass">Studies.</span>
+              Case <span className="text-navy">Studies.</span>
             </h1>
             <p className="mt-4 text-lg text-[var(--color-text-body)] md:text-xl">
               Selected Project Experience
@@ -109,7 +128,7 @@ export default function CaseStudiesPage() {
             <span className="brass-rule mx-auto" aria-hidden="true" />
             <h2 className={`mt-6 text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
               Connect with Industry{' '}
-              <span className="text-brass">Experts.</span>
+              <span className="text-brass-deep">Experts.</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={100}>

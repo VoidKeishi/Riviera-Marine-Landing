@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { aboutCloser, email, offices } from "@/content/site";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -22,15 +23,13 @@ export function Footer() {
               className="inline-block"
               aria-label="Riviera Marine Solutions - Home"
             >
-              <Wordmark tone="light" />
+              <Wordmark tone="light" className="h-10 sm:h-11" />
             </Link>
             <p className="mt-5 text-sm font-semibold text-white">
               Mobilising Success, Together.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-on-dark-muted)] max-w-sm">
-              A niche advisory and sourcing house specialised in the Energy
-              sector, headquartered in Singapore with a strong presence across
-              Asia and Europe.
+              {aboutCloser}
             </p>
           </div>
 
@@ -60,26 +59,36 @@ export function Footer() {
             <h3 className="mt-4 text-sm font-sans font-bold tracking-[0.14em] uppercase text-white">
               Contact
             </h3>
-            <address className="mt-4 space-y-3 text-sm not-italic leading-relaxed text-[var(--color-text-on-dark-muted)]">
-              <p>
-                The Gateway East, 152 Beach Road, #10-07
-                <br />
-                Singapore 189720
-              </p>
+            <address className="mt-4 space-y-4 text-sm not-italic leading-relaxed text-[var(--color-text-on-dark-muted)]">
+              {offices.map((office) => (
+                <div key={office.id}>
+                  <p className="font-semibold text-white">
+                    {office.city}
+                    {office.id === "singapore" ? " — HQ" : ""}
+                  </p>
+                  <p className="mt-1">
+                    {office.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
+                  <p className="mt-1">
+                    <a
+                      href={office.phoneHref}
+                      className="transition-colors duration-[var(--duration-fast)] hover:text-brass-light"
+                    >
+                      {office.phone}
+                    </a>
+                  </p>
+                </div>
+              ))}
               <p>
                 <a
-                  href="tel:+6588302558"
+                  href={`mailto:${email}`}
                   className="transition-colors duration-[var(--duration-fast)] hover:text-brass-light"
                 >
-                  +65 8830 2558
-                </a>
-              </p>
-              <p>
-                <a
-                  href="mailto:sales@riviera-marine.com"
-                  className="transition-colors duration-[var(--duration-fast)] hover:text-brass-light"
-                >
-                  sales@riviera-marine.com
+                  {email}
                 </a>
               </p>
             </address>
@@ -87,7 +96,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 sm:mt-16 border-t border-brass/20 pt-8">
+        <div className="mt-12 sm:mt-16 border-t border-white/12 pt-8">
           <p className="text-xs text-center md:text-left text-[var(--color-text-on-dark-muted)]">
             &copy; {new Date().getFullYear()} Riviera Marine Solutions. All
             rights reserved. &middot; Registration No. 201928134Z

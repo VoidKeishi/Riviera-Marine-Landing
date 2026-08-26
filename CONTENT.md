@@ -1,8 +1,78 @@
 # Riviera Marine — Page Content & Structure Context
 
 > This file consolidates all page-level content, copy, and structural decisions for the Riviera Marine Solutions website redesign.
-> Sources: current live site (https://www.riviera-marine.com/), the Safe Glo site (https://safeglolight.com/, captured via client screenshot), and the reference screenshot `image.png` (current "Client Feedback" section).
-> Purpose: Single reference for implementation — every page's sections, content, and data are defined here. Copy is captured **verbatim** from the current site (content is kept; only the design changes).
+> Sources, in order of authority:
+> 1. **`ref/Riviera Marine Solutions Strategy 2026.pdf`** — the client's rebrand brief (Aug 2026). Where it speaks, it wins.
+> 2. The current live site (https://www.riviera-marine.com/) — still the source for everything the brief doesn't cover.
+> 3. The Safe Glo site (https://safeglolight.com/, captured via Playwright 2026-07-23) and the reference screenshot `image.png` (the "Client Feedback" section).
+>
+> Purpose: single reference for implementation. Copy is captured **verbatim** from its source; nothing here is invented. Content the brief asked for but did not supply is tracked in **`NOTES-CONTENT-GAPS.md`**.
+>
+> Shared strings (the About block, Vision/Mission, the 3Rs, both office addresses, the CTA body) live in code at **`src/content/site.ts`** — edit there, not in the page files.
+
+---
+
+## Strategy 2026 — what the brief replaced (Aug 2026)
+
+The sections further down this file are the **live-site archive**. They are still accurate as a record of riviera-marine.com, but the following blocks now supersede them on the site.
+
+### About Us (Home + `/about`) — brief p2
+
+> **Built on experience. Driven by what's next.**
+>
+> Riviera Marine Solutions is built on decades of hands-on experience across the global energy sector, with deep roots in Oil & Gas and a growing presence in renewable energy.
+>
+> We combine deep industry knowledge, trusted global relationships and fast, decisive execution. Our strength isn't a catalogue — it's understanding the challenge, moving quickly, and finding the right way forward.
+>
+> Through Solve, Grow and Improve, we help clients and partners overcome complex requirements, create commercial opportunities, and introduce technologies that improve safety, efficiency and performance.
+>
+> **Independent in thinking. Fast in execution. Built to last.**
+
+Replaces the live site's "Headquartered in Singapore…" three-paragraph block on both pages. The closing line is also the footer's brand description.
+
+### Vision & Mission (`/about`, navy band) — brief p3. Net-new.
+
+- **Our Vision** — "To set a new standard for partnership in the global energy industry — trusted for our speed, recognised for our thinking, and valued for how far we go to get it right."
+- **Our Mission** — "We mobilise expertise, relationships and technology with speed and precision — solving complex challenges, unlocking opportunities and driving continuous improvement."
+
+### The three pillars (Home + `/our-services`) — brief p4
+
+Each pillar gets a tagline, body paragraphs and a closing line. On `/our-services` the brief's copy leads and the live-site service copy follows beneath it as operational detail.
+
+| Pillar | Service | Tagline | Closer |
+|---|---|---|---|
+| **SOLVE.** | Strategic Procurement Recovery | "Complex challenge. Precise answer." | "Not limited by a catalogue. Focused on the outcome." |
+| **GROW.** | Global Market Access | "Connections with purpose. Opportunities with value." | "We don't just make connections. We create commercial momentum." |
+| **IMPROVE.** | Sustainable Asset Management Programs | "Advanced technology. Real-world impact." | "Technology with purpose. Built to perform." |
+
+### "In Action" case stories (`/our-services`, navy bands) — brief pp5–7. Net-new.
+
+- **SOLVE** — *"When timing was critical, Riviera found a way."* TotalEnergies recommendation → Skyborn Renewables' Yulin project. Metrics: 10 custom-manufactured slings · 20M – 28M EWL range · 1,400–4,200T MBL range · year-end production. Closer: *"The right capability. Mobilised when it mattered"*. Also added to `/case-studies` as a 4th map pin.
+- **GROW** — *"From market presence to market preference."* GN Rope Fittings. Metrics: 10+ countries activated · 200+ procurement, engineering & methods meetings · 270% growth in LinkedIn followers. Closer: *"More than representation. Building preference, presence and commercial momentum."*
+- **IMPROVE** — *"When better technology changes the environment."* SafeGlo™. Metrics: IECEx · ATEX · ETL global certification · Zone 1/2 · 21/22 hazardous areas · 50,000+ hrs rated life · EPD environmental declaration · IP66 / IP67 certified · IK10 impact resistance. Closer: *"Technology with purpose. Improvement you can see."* This block also appears on `/safe-glo` as Riviera's own framing of the product line.
+
+### The Riviera 3Rs (Home navy band + `/about`) — brief p8
+
+> **RESOURCEFUL, RESPONSIVE, RELIABLE**
+>
+> Resourceful in how we approach a challenge.
+> Responsive in how we move.
+> Reliable in how we deliver.
+>
+> **Give Riviera the problem. We will find a way.**
+
+Replaces the live site's "Reliability, Reactivity, and Responsiveness." brand-promise band on both pages.
+
+### Offices — brief p10
+
+- **Singapore (HQ)** — The Gateway East, 152 Beach Road, #10-07, Singapore **189720**, +65 8830 2558
+  ⚠ The brief says `189721`; the live site says `189720`. We kept `189720` — see `NOTES-CONTENT-GAPS.md` #6.
+- **Paris (European office)** — 10 Rue de la Grande Truanderie, 75001 Paris, France, +33 6 28 43 56 05
+  Net-new: the Paris card was a "Paris, France" placeholder before this.
+
+### Removed
+
+The stat **">150 containers lashed and loaded"** (rendered `140+ containers`) is gone from the homepage stat band, on the brief's explicit instruction (p9). The band is now four cells.
 
 ---
 
@@ -17,9 +87,9 @@ CTA Button (right): "Contact Us"
 
 ### Footer
 ```
-Col 1: Logo + brand promise "Reliability, Reactivity, and Responsiveness." + brief company description
+Col 1: Logo + tagline "Mobilising Success, Together." + "Independent in thinking. Fast in execution. Built to last."
 Col 2: Quick Links — Home, About Us, Our Services, Case Studies, Safe Glo, Contact
-Col 3: Contact — The Gateway East, 152 Beach Road, #10-07, Singapore 189720 | +65 8830 2558 | sales@riviera-marine.com
+Col 3: Contact — BOTH offices (Singapore HQ + Paris) with phone numbers, then sales@riviera-marine.com
 Bottom bar: © 2025 Riviera Marine Solutions. All rights reserved.
 Registration: Registration No. 201928134Z
 ```
@@ -30,7 +100,7 @@ Registration: Registration No. 201928134Z
 | Stat label | Value | Unit |
 |---|---|---|
 | Combined experience of | 50+ | years |
-| Loaded, lashed & delivered | 140+ | containers |
+| ~~Loaded, lashed & delivered~~ | ~~140+~~ | ~~containers~~ — **REMOVED** on the client's instruction (Strategy 2026, p9) |
 | Satisfied | 100+ | clients |
 | Mobilised successfully | 25+ | ECPI projects — **kept verbatim** per user decision (live spelling; not corrected to "EPCI") |
 | Response time of | < 12 | hours |
@@ -39,7 +109,7 @@ Registration: Registration No. 201928134Z
 
 ## Page: Home (/)
 
-### Section 1: Hero (light bg — "more white, less blue")
+### Section 1: Hero (full-bleed photo + interactive water ripple)
 - **Layout**: White / light hero with a marine-energy image (offshore platform, port, or hydrogen/energy facility) and a subtle blue accent — NOT a full-bleed indigo field (this is the key departure from Energy).
 - **Headline**: "Your Gateway to the Energy Industry"
 - **CTAs**: "Contact Us" (primary) | "Our Services" (secondary)
@@ -78,25 +148,25 @@ Registration: Registration No. 201928134Z
 - **CTA**: "View Case Studies" → /case-studies
 - **Source**: riviera-marine.com — Case Studies
 
-### Section 7: Client Feedback (carousel — auto-roll, YELLOW stars)
+### Section 7: Client Feedback (carousel — auto-roll, BRASS stars)
 - **Headline**: "Client Feedback"
 - **Subtitle**: "Their expertise transformed our operations significantly."
-- **Layout**: Auto-rolling carousel of testimonial cards (reuse the `.animate-scroll-x` marquee technique from Energy; pause-on-hover). Each card: a row of **5 yellow stars** (`#FACC15`), the quote, then name / role / optional company logo. (Reference `image.png` — the current site uses BLACK stars; make them yellow.)
+- **Layout**: Auto-rolling carousel of testimonial cards (reuse the `.animate-scroll-x` marquee technique from Energy; pause-on-hover). Each card: a row of **5 brass stars** (`--color-star` = `#B8945A`), the quote, then name / role / optional company logo. (Reference `image.png` — the live site uses BLACK stars; the earlier yellow `#FACC15` spec is retired.)
 - **Testimonials** (verbatim):
 
-1. **Rating**: ★★★★★ (yellow)
+1. **Rating**: ★★★★★ (brass)
    - **Quote**: "With Riviera Marine's expansive & global network, it helped us build our Brand Awareness throughout the Oil & Gas Market, increasing our exposure to potential sales opportunities. Their Business Development and (Re)Branding & Marketing strategies have resulted in a more than 50% increased in social media followings in less than 8 months."
    - **Name**: B. Vossenberg JR — **Role**: Executive Director
 
-2. **Rating**: ★★★★★ (yellow)
+2. **Rating**: ★★★★★ (brass)
    - **Quote**: "Riviera Marine Team brought value-added technical & commercial expertise to our projects, ensuring cost optimization and prompt troubleshooting. New Tech Solutions were also developed upon our request to streamline administrative process."
    - **Name**: Jean-Christophe F — **Role**: Supply Chain Lead
 
-3. **Rating**: ★★★★★ (yellow)
+3. **Rating**: ★★★★★ (brass)
    - **Quote**: "The Riviera Marine Team's passion and dedication goes above and beyond a traditional consultancy model. Our requirements were always dealt with prompt reactivity & support"
    - **Name**: J. Teo-Anderson — **Role**: CEO — **Company logo**: JT OFFSHORE
 
-4. **Rating**: ★★★★★ (yellow)
+4. **Rating**: ★★★★★ (brass)
    - **Quote**: "One of the most accountable rigging supplier I ever met. The Riviera Team is highly dedicated and will definitely ensure that required equipment are delivered in good order and on time."
    - **Name**: A. Fernandez — **Role**: Client Representative, Qatar
 
@@ -165,7 +235,7 @@ Registration: Registration No. 201928134Z
 - **Source**: riviera-marine.com — Our Services
 
 ### Section 5: Client Feedback (carousel)
-- Reuse the Home feedback carousel (same 4 testimonials, yellow stars).
+- Reuse the Home feedback carousel (same 4 testimonials, brass stars).
 
 ### Section 6: CTA
 - **Headline**: "Connect with Industry Experts"
@@ -312,5 +382,5 @@ Registration: Registration No. 201928134Z
 - **Sentence length**: Keep the client's phrasing, but favour concise, scannable sections in the redesign.
 - **Claims**: Backed by specifics (e.g. "more than 50% increase in social media followings in less than 8 months", "within 1 working day", "72 hours").
 - **Brand promise**: "Reliability, Reactivity, and Responsiveness." — use as a recurring anchor.
-- **Avoid**: Over-styling with heavy blue fields (theme is "more white, less blue"). Keep it modern and clean.
+- **Avoid**: inventing copy, and letting brass grow past its 3–5% accent budget. Navy is the dominant surface; see `DESIGN_GUIDELINE.md`.
 - **Formatting**: Verbatim copy is preserved from the live site; British/US spelling inconsistencies in the source (e.g. "optimize" vs "mobilisation") are kept as-is unless the client asks to normalise.

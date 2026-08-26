@@ -6,10 +6,20 @@ import { SectionWrapper } from '@/components/ui/SectionWrapper';
 import { StatCard } from '@/components/home/StatCard';
 import { FeedbackSection } from '@/components/home/FeedbackSection';
 import { WaterRippleHero } from '@/components/home/WaterRippleHero';
+import {
+  aboutCloser,
+  aboutLede,
+  aboutParagraphs,
+  ctaBody,
+  threeRs,
+  threeRsCloser,
+} from '@/content/site';
 
+/* Four cells: the ">150 containers lashed and loaded" stat was dropped on the
+   client's instruction in the Strategy 2026 brief (p9). "ECPI" is sic — the
+   live site's spelling, kept deliberately. */
 const stats = [
   { label: 'Combined experience of', value: 50, suffix: '+', unit: 'years' },
-  { label: 'Loaded, lashed & delivered', value: 140, suffix: '+', unit: 'containers' },
   { label: 'Satisfied', value: 100, suffix: '+', unit: 'clients' },
   { label: 'Mobilised successfully', value: 25, suffix: '+', unit: 'ECPI projects' },
   { label: 'Response time of', value: 12, prefix: '< ', unit: 'hours' },
@@ -23,8 +33,9 @@ const pillars = [
     pillar: 'Solve.',
     title: 'Strategic Procurement Recovery',
     href: '/our-services#strategic-procurement-recovery',
-    description:
-      'Helping distressed projects regain control of procurement and restore momentum with tailored asset access.',
+    description: 'Complex challenge. Precise answer.',
+    body:
+      'When the conventional route isn’t delivering, we solve the sourcing, supply, operational and technical challenges holding projects back.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8" aria-hidden="true">
         <circle cx="12" cy="5" r="3" />
@@ -37,8 +48,9 @@ const pillars = [
     pillar: 'Grow.',
     title: 'Global Market Access',
     href: '/our-services#global-market-access',
-    description:
-      "Expanding your brand's reach and recognition in existing and new markets through our extensive global network.",
+    description: 'Connections with purpose. Opportunities with value.',
+    body:
+      'We build and activate a trusted community across the energy sector, bringing the right parties together to create commercial value.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8" aria-hidden="true">
         <circle cx="12" cy="12" r="10" />
@@ -51,8 +63,9 @@ const pillars = [
     pillar: 'Improve.',
     title: 'Sustainable Asset Management Programs',
     href: '/our-services#sustainable-asset-management',
-    description:
-      'Optimising asset value across the full lifecycle with responsible buyback and refurbishment.',
+    description: 'Advanced technology. Real-world impact.',
+    body:
+      'We identify and introduce advanced technologies that improve safety, efficiency and performance across demanding environments.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8" aria-hidden="true">
         <path d="M21 12a9 9 0 1 1-2.64-6.36" />
@@ -81,6 +94,12 @@ const caseStudies = [
     client: 'Vessel Owner, Netherlands',
     equipment: 'Yokohama Fenders, 3.3m x 6.5mtr',
   },
+  {
+    title: 'OWF Yulin – Time-Critical Lifting Slings',
+    location: 'Offshore Wind, Taiwan',
+    client: 'Skyborn Renewables',
+    equipment: '10 × custom-manufactured lifting slings, 20M – 28M EWL',
+  },
 ] as const;
 
 const headingStyle =
@@ -91,11 +110,14 @@ export default function Home() {
     <>
       {/* ── 1. Hero — full-bleed water photo with interactive ripple ── */}
       <WaterRippleHero>
-        <div className="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12">
+        <div
+          data-surface="navy"
+          className="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12"
+        >
           <div className="max-w-3xl">
             <ScrollReveal>
               <span className="brass-rule" aria-hidden="true" />
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
+              <p className="eyebrow mt-5 text-ivory/70">
                 Riviera Marine Solutions
               </p>
             </ScrollReveal>
@@ -113,7 +135,7 @@ export default function Home() {
                 operations for our clients across the globe.
               </p>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <Button href="/contact" variant="brass">
+                <Button href="/contact" variant="ivory">
                   Contact Us
                 </Button>
                 <Button href="/about" variant="outline-light">
@@ -126,14 +148,14 @@ export default function Home() {
       </WaterRippleHero>
 
       {/* ── 2. Stat band — the counters stay on page one ── */}
-      <SectionWrapper background="base">
+      <SectionWrapper background="navy">
         <ScrollReveal>
           <h2 className={`mx-auto max-w-3xl text-center text-2xl md:text-3xl ${headingStyle}`}>
             Proven Results. Measurable Impact.
           </h2>
         </ScrollReveal>
         <ScrollReveal delay={100}>
-          <div className="mt-10 grid grid-cols-2 border-y border-hairline md:grid-cols-5 md:divide-x md:divide-hairline">
+          <div className="mt-10 grid grid-cols-2 border-y border-white/12 divide-y divide-white/12 md:grid-cols-4 md:divide-y-0 md:divide-x">
             {stats.map((stat) => (
               <StatCard key={stat.unit} {...stat} />
             ))}
@@ -152,31 +174,19 @@ export default function Home() {
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={100}>
-            <p className="mt-8 text-base leading-relaxed md:text-lg">
-              Headquartered in Singapore, Riviera Marine Solutions is a{' '}
-              <span className="font-semibold text-navy">
-                niche advisory and sourcing house
-              </span>{' '}
-              specialised in the Energy sector. With a strong presence across
-              Asia and Europe&mdash;most notably in{' '}
-              <span className="font-semibold text-navy">
-                Singapore and Paris, France
-              </span>{' '}
-              - we strive to add tangible value to your business, streamline
-              project mobilisations, and foster meaningful industry
-              connections.
+            <p className="mt-8 font-display text-xl font-bold uppercase tracking-[0.02em] text-navy md:text-2xl">
+              {aboutLede}
             </p>
-            <p className="mt-5 text-base leading-relaxed md:text-lg">
-              Backed by decades of expertise in the Oil &amp; Gas industry, our
-              dynamic and forward-thinking team brings deep industry knowledge
-              and a vast global network. We work closely with Operators, EPCI
-              Contractors, Vessel &amp; Tug Owners, and a diverse range of
-              Installation Aids &amp; Marine Support Partners.
-            </p>
-            <p className="mt-5 text-base leading-relaxed md:text-lg">
-              This extensive reach enables us to deliver tailored solutions
-              that are both strategically informed and grounded in real-world
-              industry connections.
+            {aboutParagraphs.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="mt-5 text-base leading-relaxed md:text-lg"
+              >
+                {paragraph}
+              </p>
+            ))}
+            <p className="mt-8 text-base font-semibold text-navy md:text-lg">
+              {aboutCloser}
             </p>
           </ScrollReveal>
           <ScrollReveal delay={200}>
@@ -190,7 +200,7 @@ export default function Home() {
       </SectionWrapper>
 
       {/* ── 4. Pillars — Solve. Grow. Improve. ──────────── */}
-      <SectionWrapper background="stone">
+      <SectionWrapper background="navy">
         <ScrollReveal>
           <span className="brass-rule mx-auto" aria-hidden="true" />
           <p className="eyebrow mt-5 text-center">What We Do</p>
@@ -198,26 +208,29 @@ export default function Home() {
             Our Services.
           </h2>
         </ScrollReveal>
-        <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-hairline">
+        <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/12">
           {pillars.map((pillar, i) => (
             <ScrollReveal key={pillar.title} delay={i * 100} className="h-full">
               <div className="flex h-full flex-col md:px-8 lg:px-10">
-                <p className="font-display text-sm font-semibold tracking-[0.14em] text-brass">
-                  0{i + 1} <span className="text-[var(--color-text-muted)]">/ 03</span>
+                <p className="font-display text-sm font-semibold tracking-[0.14em] text-ivory/45">
+                  0{i + 1} <span className="text-ivory/30">/ 03</span>
                 </p>
-                <span className="mt-6 text-brass">{pillar.icon}</span>
+                <span className="mt-6 text-ivory/80">{pillar.icon}</span>
                 <h3 className={`mt-5 text-2xl md:text-3xl ${headingStyle}`}>
                   {pillar.pillar}
                 </h3>
-                <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-text-primary)]">
+                <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-ivory/70">
                   {pillar.title}
                 </p>
-                <p className="mt-4 flex-grow text-sm leading-relaxed text-[var(--color-text-body)]">
+                <p className="mt-4 font-display text-base font-semibold tracking-[0.02em] text-brass">
                   {pillar.description}
+                </p>
+                <p className="mt-3 flex-grow text-sm leading-relaxed">
+                  {pillar.body}
                 </p>
                 <Link
                   href={pillar.href}
-                  className="link-tracked group mt-8 inline-flex items-center gap-2 transition-colors duration-[var(--duration-fast)] hover:text-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                  className="link-tracked group mt-8 inline-flex items-center gap-2 transition-colors duration-[var(--duration-fast)] hover:text-brass-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
                 >
                   Learn More
                   <svg
@@ -240,32 +253,39 @@ export default function Home() {
         </div>
       </SectionWrapper>
 
-      {/* ── 5. Navy band — brand promise ────────────────── */}
+      {/* ── 5. Navy band — the Riviera 3Rs ──────────────── */}
       <SectionWrapper background="navy">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <ScrollReveal>
               <span className="brass-rule" aria-hidden="true" />
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
+              <p className="eyebrow mt-5">
                 Why Riviera Marine
               </p>
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <h2 className={`mt-5 text-3xl leading-snug md:text-4xl ${headingStyle}`}>
-                <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Reliability</span>,{' '}
-                <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Reactivity</span>, and{' '}
-                <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Responsiveness</span>.
+                {threeRs.map((r, i) => (
+                  <span key={r.word}>
+                    <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">
+                      {r.word}
+                    </span>
+                    {i < threeRs.length - 1 ? ', ' : '.'}
+                  </span>
+                ))}
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={200}>
-              <p className="mt-8 text-base leading-relaxed md:text-lg">
-                Partnering with Riviera Marine Solution means more than engaging
-                a niche advisory&mdash;it means entrusting a team that is fully
-                invested in your success, delivering solutions that drive
-                excellence and operational efficiency.
+              <div className="mt-8 space-y-3 text-base leading-relaxed md:text-lg">
+                {threeRs.map((r) => (
+                  <p key={r.word}>{r.line}</p>
+                ))}
+              </div>
+              <p className="mt-8 font-display text-xl font-bold uppercase tracking-[0.02em] text-ivory md:text-2xl">
+                {threeRsCloser}
               </p>
               <div className="mt-10">
-                <Button href="/contact" variant="brass">
+                <Button href="/contact" variant="ivory">
                   Get In Touch
                 </Button>
               </div>
@@ -293,7 +313,7 @@ export default function Home() {
       </SectionWrapper>
 
       {/* ── 6. Case Studies preview ─────────────────────── */}
-      <SectionWrapper background="base">
+      <SectionWrapper background="stone">
         <ScrollReveal>
           <span className="brass-rule mx-auto" aria-hidden="true" />
           <p className="eyebrow mt-5 text-center">Track Record</p>
@@ -304,12 +324,12 @@ export default function Home() {
             Selected Project Experience
           </p>
         </ScrollReveal>
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {caseStudies.map((study, i) => (
             <ScrollReveal key={study.title} delay={i * 100} className="h-full">
               <Link
                 href="/case-studies"
-                className="group flex h-full flex-col border border-hairline bg-ivory p-8 transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-1 hover:border-brass hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                className="group flex h-full flex-col border border-hairline bg-ivory p-8 transition-all duration-[var(--duration-base)] ease-[var(--ease-lift)] hover:-translate-y-1 hover:border-navy hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
               >
                 <div className="flex items-center justify-between">
                   <span className="inline-flex w-fit items-center gap-1.5 bg-sand px-3 py-1 text-xs font-semibold text-navy">
@@ -328,7 +348,7 @@ export default function Home() {
                     </svg>
                     {study.location}
                   </span>
-                  <span className="font-display text-sm font-semibold tracking-[0.14em] text-brass">
+                  <span className="font-display text-sm font-semibold tracking-[0.14em] text-navy/40">
                     0{i + 1}
                   </span>
                 </div>
@@ -372,13 +392,12 @@ export default function Home() {
             <span className="brass-rule mx-auto" aria-hidden="true" />
             <h2 className={`mt-6 text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
               Connect with Industry{' '}
-              <span className="text-brass">Experts.</span>
+              <span className="text-brass-deep">Experts.</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={100}>
             <p className="mt-6 text-base leading-relaxed text-[var(--color-text-body)] md:text-lg">
-              Whether you need global market access, procurement recovery, or
-              sustainable asset management &mdash; our team is ready.
+              {ctaBody}
             </p>
           </ScrollReveal>
           <ScrollReveal delay={200}>

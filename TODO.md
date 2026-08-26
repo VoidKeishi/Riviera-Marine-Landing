@@ -1,24 +1,41 @@
 # TODO
 
+> **Aug 2026 — Strategy 2026 rebrand pass.** The content rewrite, the real logo, and the
+> brass→navy colour rebalance are done. Every piece of copy the client's brief referenced but
+> did not supply is tracked in **`NOTES-CONTENT-GAPS.md`**, which is now the list to work
+> through with them.
+
 ## Client follow-ups
+- [] **Work through `NOTES-CONTENT-GAPS.md`** — 18 rows: the missing project-list picture and key-client logos (brief p9), the LinkedIn URL (brief p10), vector logo artwork, the Singapore postcode conflict (189720 vs 189721), and the "BallTec" naming inconsistency.
 - [] **SafeGlo image rights** — the Safe Glo page uses SafeGlo's own marketing media downloaded from safeglolight.com (hero video frame, tunnel/strip photos, product shot, industry icons, logo → `public/images/safe-glo/`). Riviera represents the line, but confirm with the client that these may be used.
-- [] **Paris office address** — Contact page shows a "Paris — Paris, France" card only (no address anywhere in the source content); ask the client for the address/phone if they want it listed.
+- [x] ~~**Paris office address**~~ — supplied by the Strategy 2026 brief (10 Rue de la Grande Truanderie, 75001 Paris; +33 6 28 43 56 05) and wired into the contact page, footer, About map popup and JSON-LD.
 - [] **EcoGuard sub-page** — safeglolight.com has one; currently out of scope. Confirm whether it's wanted.
-- [] **Confirm brand blue** — `#130390` was sampled from the live-site logo PNG; get the official hex from a brand asset. Now load-bearing: the whole "Ultramarine & Ice" family (deep/mid/royal/periwinkle + cool whites) derives from this hue.
-- [] **Show client the new scheme** — solid ultramarine CTAs, ink-indigo footer, cool layered whites; confirm it reads distinct enough from Riviera Energy.
+- [x] ~~**Confirm brand blue**~~ — settled twice over: the palette is now "Navy & Brass" (navy `#071A2B`, confirmed by the client 2026-08-13), and the real logo artwork supplied its own indigo `#10008F`, which is a **mark-only** colour and not part of the UI palette.
+- [] **Show client the rebalanced scheme** — navy is now the dominant surface (stat band, pillars, Vision & Mission, the "In Action" blocks, the contact office panel) and brass is down to the 3–5% accent budget they asked for. Confirm the balance reads right.
 - [] **"ECPI projects"** stat label kept verbatim from the live site (user decision); mention to client that the industry term is "EPCI" in case they want it corrected.
-- [] Higher-res **logo asset** (current `public/logo.png` is 193×58, recovered from the Wix site — fine at header size, too small for OG images).
+- [x] ~~Higher-res **logo asset**~~ — the client supplied the real mark (`ref/logo/`). Still worth asking for **vector** artwork before any print or large-format use; only a 500px raster exists.
 - [] Confirm testimonial grammar stays verbatim (e.g. "more than 50% increased in social media followings").
 - [] **Per-service photos** — the Our Services sections currently reuse existing site imagery (`hero-offshore` / `offshore-lift` / `stats-mobilisation`); ask the client for dedicated photos per service if available.
 
 ## Infrastructure
 - [] **Contact form — wire a real service (Formspree / Resend).** Submission is currently mocked (`setTimeout` 1.5s → success) in `src/components/contact/ContactForm.tsx`; the `error` state exists but is never triggered by the mock.
-- [] Favicon + OG image (blocked on logo asset).
+- [x] ~~Favicon + OG image~~ — `src/app/icon.png`, `apple-icon.png`, `opengraph-image.png` and `twitter-image.png` are generated from the real logo artwork.
 - [] robots.ts + sitemap.ts (all routes now have real content — can be added anytime).
 
 ---
 
 # DONE
+
+## Strategy 2026 rebrand — content, logo, colour (2026-08-26)
+- [x] **Real logo shipped.** `ref/logo/1.png` (flat indigo `#10008F` on white, 500×500; trimmed mark 356×99) → alpha extracted from luminance and shipped in two tone variants: `public/logo-riviera.png` (indigo, light surfaces) and `public/logo-riviera-light.png` (warm white, navy/photo). `Wordmark.tsx` rewritten from a typographic stand-in to a `next/image` wrapper keeping the same `tone`/`className` API, so the three call sites were untouched. `className` now *replaces* the default height rather than merging — two competing `h-*` classes are non-deterministic in Tailwind. `public/logo.png` (JSON-LD) regenerated at 404×147; favicon (indigo "R" on ivory, 512×512) and 1200×630 navy OG/Twitter art derived from the same file. The QR variant is archived as `public/logo-riviera-qr.png` and **referenced by nothing**, per the client. Its QR was decoded (module-grid resample; a naive crop won't scan at ~3px/module) and resolves to riviera-marine.com, **not** LinkedIn — so it does not close the LinkedIn gap. Archivo's `wdth` axis dropped from `next/font` since nothing uses `font-stretch` any more.
+- [x] **Colour rebalanced to the client's proportions** (`ref/ColorSuggestion.png`). Their suggested hexes turned out to be byte-identical to the shipped palette — the real ask was the *ratio*: navy 55–65%, warm white 25–35%, graphite 5–10%, brass **3–5% accent only** ("the gold/brass is too much as that is the color of safeglo brand"). Done systemically rather than per call site: `.brass-rule` became surface-aware (`--rule-color`: navy by default, brass under `[data-surface="navy"]`), `.eyebrow` / `.link-tracked` lost their brass, `.stat-*` gained navy-surface overrides, the `brass` Button variant was replaced by `ivory`, and all 18 hard-coded brass rgba values in the Leaflet CSS went navy except the selected marker and HQ badge. Brass survivors are enumerated in `DESIGN_GUIDELINE.md`.
+- [x] **Navy promoted to the dominant surface**: homepage stat band + pillars, About Vision & Mission, an "In Action" band under each service on Our Services, and the Contact office panel are now full-bleed navy.
+- [x] **Copy rewritten from `ref/Riviera Marine Solutions Strategy 2026.pdf`** — About Us ("Built on experience. Driven by what's next."), the new Vision & Mission, the three pillar taglines + bodies + closers, the Riviera 3Rs (RESOURCEFUL / RESPONSIVE / RELIABLE + "Give Riviera the problem. We will find a way.") replacing the live site's brand promise, and the three "In Action" case stories with their metric rows. The live-site service copy is retained *below* the brief's pillar copy as operational detail. All verbatim; nothing invented.
+- [x] **OWF Yulin added as a 4th case study** (`[23.75, 120.05]`, Taiwan) — added, not substituted, so the map keeps its three live-site studies. Contact/footer/map/JSON-LD gained the Paris office. The `140+ containers` stat was removed on the client's explicit instruction; the stat band is now 4 cells.
+- [x] **Shared copy extracted to `src/content/site.ts`** — the About block, Vision/Mission, the 3Rs, both office addresses and the CTA body appeared in 2–5 files each and are now single-sourced.
+- [x] `NOTES-CONTENT-GAPS.md` written — the "note down what there's nothing to base on" deliverable. Docs updated (`CLAUDE.md`, `DESIGN_GUIDELINE.md`, `CONTENT.md`).
+- [x] Verified: `npm run build` (12 static routes) + `npm run lint` clean.
+- Note: the older DONE entries below describe the retired **"Ultramarine & Ice"** scheme (superseded by "Navy & Brass" in Aug 2026) and yellow feedback stars (now brass). They are kept as history — read them as a record of what was done, not of what is live.
 
 ## Safe Glo + Contact pages (2026-07-23)
 - [x] **Captured safeglolight.com directly** — the 403 block only stops plain fetch/curl; Playwright driving system Chrome gets through. Full-page screenshot, innerText dump, computed styles, and asset URLs captured. Corrections vs the old client-screenshot notes: layout is **white-dominant with black hero/bands** (not black-dominant), gold is **`#DAB866`** (not ~#C29A45), font is **Barlow Condensed**, tagline is a 3-line rotator ("Light Up. / Lock Down. / Take Control."), and there's a closing section CONTENT.md had missed. CONTENT.md / DESIGN_GUIDELINE.md / CLAUDE.md updated.

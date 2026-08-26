@@ -29,9 +29,11 @@ const locations: Location[] = [
   },
   {
     name: 'Paris',
-    label: '',
-    position: [48.8566, 2.3522],
+    label: 'European Office',
+    position: [48.8622, 2.3486],
     city: 'Paris, France',
+    address: '10 Rue de la Grande Truanderie, 75001 Paris, France',
+    phone: '+33 6 28 43 56 05',
     isHQ: false,
   },
 ];

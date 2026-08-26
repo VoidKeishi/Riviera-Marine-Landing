@@ -26,7 +26,32 @@ The Safe Glo page keeps its own route-scoped **Barlow Condensed** (see sub-palet
 
 ## Colors — "Navy & Brass"
 
-> Exact palette from the client's mood board. One rule above all: **brass is a detail color, not a field color** — thin rules, icons, stars, highlighted display words, tracked links. Never large brass surfaces.
+> Exact palette from the client's mood board. One rule above all: **brass is a detail color, not a field color** — thin rules on navy, stars, two display accent words. Never large brass surfaces.
+
+### Proportion (client-specified, `ref/ColorSuggestion.png`, Aug 2026)
+
+The client's note: *"the gold/brass is too much as that is the color of safeglo brand, so here's a suggestion."* The suggested hexes are identical to the ones already shipped — what changed is the **balance**:
+
+| Colour | Role | Share of the page |
+|---|---|---|
+| Deep Riviera Navy `#071A2B` | **Primary brand colour** | 55–65% |
+| Warm White `#F7F6F2` | Primary background / space | 25–35% |
+| Graphite `#33383D` | Body copy, secondary type | 5–10% |
+| Muted Brass `#B8945A` | **Accent only** | 3–5% |
+
+Navy is therefore the dominant *surface*, not merely a band: the homepage stat band and pillars, the About Vision & Mission, every "In Action" block on Our Services, and the Contact office panel are all full-bleed navy.
+
+**Where brass is still allowed** (this is the whole 3–5% budget):
+
+- `.brass-rule` — but only on `data-surface="navy"`; on light surfaces the same class renders navy
+- the two display accent words: "Together." in the hero H1 and "Experts." in the closing CTA (the latter uses `brass-deep` because those CTA bands are light)
+- feedback stars, via `--color-star`
+- the header active-link underline and mobile-drawer active border
+- the 3Rs underline decorations
+- the selected case-study map marker and the map's HQ badge
+- `.stat-unit` and `.eyebrow` when they sit on a navy surface
+
+Everywhere else brass was replaced by navy or ivory.
 >
 > Note on the navy: the client explicitly confirmed (2026-08-13) that the navy must be **exactly `#071A2B`** — the hex printed on the mood board. An earlier attempt to use the board's *rendered* pixel value (`#021423`, darker) was rejected. The labeled hex is canonical.
 
@@ -48,6 +73,7 @@ The Safe Glo page keeps its own route-scoped **Barlow Condensed** (see sub-palet
 | Text muted | `#6B7076` | `--color-text-muted` | Secondary labels |
 | On-dark | `#F7F6F2` / `#A9B4BD` | `--color-text-on-dark(-muted)` | Text on navy bands |
 | Stars | = brass | `--color-star` | Feedback star ratings (supersedes the old yellow `#FACC15` spec) |
+| Brand Indigo | `#10008F` | `--color-brand-indigo` | **The real logo artwork only.** Not a UI colour, not a palette member |
 
 ### Contrast rule (important)
 
@@ -55,9 +81,9 @@ Base brass `#B8945A` **fails AA for small text on ivory** (~2.9:1). Small brass 
 
 ### Brass details vocabulary
 
-- `.brass-rule` — the 40×2px brass bar that opens nearly every section (a `w-6` variant opens footer columns / stat cells)
-- `.eyebrow` — uppercase 0.2em-tracked label in brass-deep (on navy bands, hand-roll with `text-brass-light`)
-- `.link-tracked` — "LEARN MORE →"-style uppercase tracked link in brass-deep
+- `.brass-rule` — the 40×2px bar that opens nearly every section (a `w-6` variant opens footer columns / stat cells). **Surface-aware**: `var(--rule-color)` resolves to navy by default and to brass under `[data-surface="navy"]`
+- `.eyebrow` — uppercase 0.2em-tracked label; muted graphite on light, on-dark-muted on navy
+- `.link-tracked` — "LEARN MORE →"-style uppercase tracked link; navy on light, ivory on navy
 - `.img-duotone` — `grayscale + sepia` filter that pulls photography into the warm palette
 - Numeric motifs — "01 / 03" indices in `font-display text-brass`
 - Offset brass hairline frame — `absolute -right-4 -top-4 border border-brass` behind feature photos
@@ -129,11 +155,21 @@ Full-bleed water photo (`88svh`, the client's requested "photo with the water ba
 
 ### Header (HeaderClient)
 
-Two states: **transparent over the homepage hero** (`pathname === '/' && !isScrolled`) — light Wordmark, white/85 links, brass CTA — and **solid** (`bg-ivory border-b border-hairline shadow-sm`) everywhere else / after scroll. Active link gets a brass underline. Mobile drawer is ivory with the Wordmark.
+Two states: **transparent over the homepage hero** (`pathname === '/' && !isScrolled`) — light Wordmark, white/85 links — and **solid** (`bg-ivory border-b border-hairline shadow-sm`) everywhere else / after scroll. Active link gets a brass underline. Mobile drawer is ivory with the Wordmark.
 
 ### Wordmark
 
-Text brand mark (the logo PNG is dark-on-white and unusable on navy): "RIVIERA" in Archivo Expanded over "MARINE SOLUTIONS" in brass `tracking-[0.35em]`. `tone: 'dark' | 'light'`. Used in header, drawer, footer; `logo.png` remains for JSON-LD/OG only.
+The **real client logo** (`ref/logo/1.png`), not a typographic stand-in. The artwork is flat indigo `#10008F` on white at 500×500; the trimmed mark is 356×99. Two pre-rendered tone variants ship because indigo is unreadable on navy and on the photo hero:
+
+| Asset | Fill | Used on |
+|---|---|---|
+| `public/logo-riviera.png` | indigo `#10008F` | light surfaces — scrolled header, mobile drawer |
+| `public/logo-riviera-light.png` | warm white `#F7F6F2` | navy / photo — footer, header over the hero |
+| `public/logo-riviera-qr.png` | indigo + QR block | **archive only** — the client asked that it never go on the site |
+
+`Wordmark.tsx` is a thin `next/image` wrapper: `tone: 'dark' | 'light'`, `priority` for the header, and a `className` that **replaces** (not merges with) the default height so Tailwind cannot resolve two competing `h-*` classes. `public/logo.png` (indigo on ivory) is the JSON-LD `logo`; `src/app/icon.png` / `apple-icon.png` are the indigo "R" on warm white; `src/app/opengraph-image.png` / `twitter-image.png` are the white mark on a navy field.
+
+Only a 500px raster was supplied — request vector artwork before any print or large-format use.
 
 ### Button
 
@@ -143,7 +179,7 @@ Polymorphic — `<Link>` when `href` is provided. All variants: `rounded-none`, 
 |---|---|---|
 | `primary` | Solid navy, ivory text, navy-soft hover | Main CTAs on light |
 | `secondary` | 1px navy border, transparent, `bg-navy/5` hover | Secondary actions |
-| `brass` | Solid brass, **navy** text, brass-light hover | CTAs on navy bands / photo hero |
+| `ivory` | Solid warm white, **navy** text, white hover | CTAs on navy bands / photo hero (replaced the old `brass` fill — a brass *field* blew the accent budget) |
 | `outline-light` | 1px ivory border, ivory text, `bg-ivory/10` hover | Secondary CTA on dark |
 
 ### SectionWrapper
@@ -152,7 +188,7 @@ Polymorphic — `<Link>` when `href` is provided. All variants: `rounded-none`, 
 
 ### Stat band (StatCard)
 
-The counters live on the homepage as a **band**, not cards: 5 cells in `grid-cols-2 md:grid-cols-5` inside `border-y border-hairline`, divided by hairlines. Each cell: small brass rule → count-up number in Archivo Expanded navy → tracked uppercase unit in brass-deep → muted label. Count-up runs on viewport entry (rAF, eased); reduced motion shows final values.
+The counters live on the homepage as a **full-bleed navy band**, not cards: 4 cells in `grid-cols-2 md:grid-cols-4`, divided by `white/12` hairlines. (The fifth cell, `140+ containers`, was removed on the client's instruction in the Strategy 2026 brief.) Each cell: small brass rule → count-up number → tracked uppercase unit → muted label. The cells are surface-agnostic; `.stat-value` / `.stat-unit` / `.stat-label` overrides under `[data-surface="navy"]` flip them for the dark band. Count-up runs on viewport entry (rAF, eased); reduced motion shows final values.
 
 ### FeedbackCarousel
 
@@ -160,7 +196,7 @@ The counters live on the homepage as a **band**, not cards: 5 cells in `grid-col
 
 ### CaseStudyExplorer + map
 
-Desktop (md+): Leaflet map (CARTO Positron tiles) on a **sand** background with navy/brass markers — navy dots, brass pulse/glow rings, navy popups with brass borders. Overlaid ivory detail card (Problem / Solution / Value-Add labeled in brass-deep) + legend selector. Mobile: stacked hairline cards. Leaflet CSS lives in `globals.css` (`.rm-marker*`, `.rm-popup*`, `.rm-cs-marker*`).
+Desktop (md+): Leaflet map (CARTO Positron tiles) on a **sand** background with **navy** markers, glows and popup borders. Brass survives only on the selected marker's ring and the HQ badge. Four pins as of Aug 2026 — the three live-site studies plus OWF Yulin, Taiwan. Overlaid ivory detail card (Problem / Solution / Value-Add labeled in navy) + legend selector. Mobile: stacked hairline cards. Leaflet CSS lives in `globals.css` (`.rm-marker*`, `.rm-popup*`, `.rm-cs-marker*`).
 
 ### Card patterns
 

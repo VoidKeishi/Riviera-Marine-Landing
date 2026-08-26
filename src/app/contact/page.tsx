@@ -2,16 +2,17 @@ import type { Metadata } from 'next';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionWrapper } from '@/components/ui/SectionWrapper';
 import { ContactForm } from '@/components/contact/ContactForm';
+import { email, offices } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch with Riviera Marine Solutions — The Gateway East, 152 Beach Road, #10-07, Singapore 189720.',
+    'Get in touch with Riviera Marine Solutions — Singapore headquarters at The Gateway East, 152 Beach Road, and our European office in Paris.',
   alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact | Riviera Marine Solutions',
     description:
-      'Get in touch with Riviera Marine Solutions — The Gateway East, 152 Beach Road, #10-07, Singapore 189720.',
+      'Get in touch with Riviera Marine Solutions — Singapore headquarters at The Gateway East, 152 Beach Road, and our European office in Paris.',
     url: '/contact',
   },
 };
@@ -31,7 +32,7 @@ export default function ContactPage() {
           </ScrollReveal>
           <ScrollReveal delay={100}>
             <h1 className={`mt-4 text-4xl md:text-5xl lg:text-6xl ${headingStyle}`}>
-              Get in <span className="text-brass">Touch.</span>
+              Get in <span className="text-navy">Touch.</span>
             </h1>
             <p className="mt-4 text-lg text-[var(--color-text-body)] md:text-xl">
               We are here to assist you with any inquiries.
@@ -59,48 +60,53 @@ export default function ContactPage() {
           </ScrollReveal>
 
           <ScrollReveal delay={120}>
-            <div className="space-y-6">
-              <div className="border border-hairline bg-ivory p-6">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-display text-lg font-bold">Singapore</h3>
-                  <span className="bg-navy px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-ivory">
-                    HQ
-                  </span>
-                </div>
-                <address className="mt-3 space-y-3 text-sm not-italic leading-relaxed text-[var(--color-text-body)]">
-                  <p>
-                    The Gateway East, 152 Beach Road, #10-07,
-                    <br />
-                    Singapore 189720
-                  </p>
-                  <p>
-                    <a
-                      href="tel:+6588302558"
-                      className="font-semibold text-brass-deep hover:underline"
-                    >
-                      +65 8830 2558
-                    </a>
-                  </p>
-                  <p>
-                    <a
-                      href="mailto:sales@riviera-marine.com"
-                      className="font-semibold text-brass-deep hover:underline"
-                    >
-                      sales@riviera-marine.com
-                    </a>
-                  </p>
-                </address>
-                <p className="mt-4 border-t border-hairline pt-4 text-xs text-[var(--color-text-muted)]">
-                  Company Registration No. 201928134Z
-                </p>
+            <div data-surface="navy" className="bg-navy p-6 md:p-8">
+              <span className="brass-rule w-6" aria-hidden="true" />
+              <h2 className={`mt-4 text-2xl ${headingStyle}`}>Our Offices.</h2>
+              <div className="mt-6 space-y-8">
+                {offices.map((office) => (
+                  <div key={office.id}>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-display text-lg font-bold text-ivory">
+                        {office.city}
+                      </h3>
+                      {office.id === 'singapore' && (
+                        <span className="bg-ivory px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-navy">
+                          HQ
+                        </span>
+                      )}
+                    </div>
+                    <address className="mt-3 space-y-3 text-sm not-italic leading-relaxed text-[var(--color-text-on-dark-muted)]">
+                      <p>
+                        {office.lines.map((line) => (
+                          <span key={line} className="block">
+                            {line}
+                          </span>
+                        ))}
+                      </p>
+                      <p>
+                        <a
+                          href={office.phoneHref}
+                          className="font-semibold text-ivory underline underline-offset-4 decoration-ivory/40 transition-colors duration-[var(--duration-fast)] hover:decoration-ivory"
+                        >
+                          {office.phone}
+                        </a>
+                      </p>
+                    </address>
+                  </div>
+                ))}
               </div>
-
-              <div className="border border-hairline bg-ivory p-6">
-                <h3 className="font-display text-lg font-bold">Paris</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-body)]">
-                  Paris, France
-                </p>
-              </div>
+              <p className="mt-8 border-t border-white/12 pt-6 text-sm">
+                <a
+                  href={`mailto:${email}`}
+                  className="font-semibold text-ivory underline underline-offset-4 decoration-ivory/40 transition-colors duration-[var(--duration-fast)] hover:decoration-ivory"
+                >
+                  {email}
+                </a>
+              </p>
+              <p className="mt-4 text-xs text-[var(--color-text-on-dark-muted)]">
+                Company Registration No. 201928134Z
+              </p>
             </div>
           </ScrollReveal>
         </div>

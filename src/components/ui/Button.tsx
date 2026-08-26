@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'brass' | 'outline-light';
+type ButtonVariant = 'primary' | 'secondary' | 'ivory' | 'outline-light';
 
 interface ButtonBaseProps {
   variant?: ButtonVariant;
@@ -25,17 +25,18 @@ const variantStyles: Record<ButtonVariant, string> = {
     'border border-navy text-navy',
     'hover:bg-navy/5',
   ].join(' '),
-  // Brass fill — the CTA for navy bands and the photo hero
-  brass: [
-    'bg-brass text-navy font-semibold',
-    'hover:bg-brass-light',
+  // Warm-white fill — the primary CTA on navy bands and the photo hero.
+  // (Replaces the old brass fill: a brass *field* blew the 3–5% accent budget.)
+  ivory: [
+    'bg-ivory text-navy font-semibold',
+    'hover:bg-white',
     'active:scale-[0.98]',
   ].join(' '),
   // Ivory outline — secondary CTA on navy bands / the photo hero
   'outline-light': [
     'border border-ivory/60 text-ivory',
     'hover:border-ivory hover:bg-ivory/10',
-    'focus-visible:ring-brass-light focus-visible:ring-offset-0',
+    'focus-visible:ring-ivory focus-visible:ring-offset-0',
   ].join(' '),
 };
 

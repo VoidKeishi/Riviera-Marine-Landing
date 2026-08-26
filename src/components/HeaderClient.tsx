@@ -80,9 +80,9 @@ export function HeaderClient() {
           <Link
             href="/"
             aria-label="Riviera Marine Solutions - Home"
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-light"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
           >
-            <Wordmark tone={overHero ? 'light' : 'dark'} />
+            <Wordmark tone={overHero ? 'light' : 'dark'} priority />
           </Link>
 
           {/* Desktop Nav */}
@@ -94,7 +94,7 @@ export function HeaderClient() {
                 aria-current={isActive(link.href) ? 'page' : undefined}
                 className={`relative text-sm font-sans font-medium transition-colors duration-[var(--duration-fast)] focus-visible:outline-none focus-visible:ring-2 rounded-sm ${
                   overHero
-                    ? `focus-visible:ring-brass-light hover:text-white ${
+                    ? `focus-visible:ring-ivory hover:text-white ${
                         isActive(link.href) ? 'text-white font-semibold' : 'text-white/85'
                       }`
                     : `focus-visible:ring-navy focus-visible:ring-offset-2 hover:text-navy ${
@@ -119,7 +119,7 @@ export function HeaderClient() {
               href="/contact"
               className={`inline-flex items-center px-5 py-2.5 text-xs font-sans font-semibold uppercase tracking-[0.12em] transition-all duration-[var(--duration-base)] focus-visible:outline-none focus-visible:ring-2 ${
                 overHero
-                  ? 'bg-brass text-navy hover:bg-brass-light focus-visible:ring-brass-light'
+                  ? 'bg-ivory text-navy hover:bg-white focus-visible:ring-ivory'
                   : 'bg-navy text-ivory shadow-[0_4px_14px_-3px_rgba(7,26,43,0.35)] hover:bg-navy-soft hover:shadow-[0_6px_20px_-3px_rgba(7,26,43,0.45)] focus-visible:ring-navy focus-visible:ring-offset-2'
               }`}
             >
@@ -131,7 +131,7 @@ export function HeaderClient() {
           <button
             className={`lg:hidden p-2 transition-colors duration-[var(--duration-fast)] focus-visible:outline-none focus-visible:ring-2 rounded-sm ${
               overHero
-                ? 'text-white focus-visible:ring-brass-light'
+                ? 'text-white focus-visible:ring-ivory'
                 : 'text-[var(--color-text-body)] focus-visible:ring-navy'
             }`}
             onClick={() => setIsOpen(true)}

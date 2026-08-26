@@ -4,16 +4,26 @@ import { Button } from '@/components/ui/Button';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionWrapper } from '@/components/ui/SectionWrapper';
 import { GlobalReachMap } from '@/components/about/GlobalReachMap';
+import {
+  aboutCloser,
+  aboutLede,
+  aboutParagraphs,
+  mission,
+  offices,
+  threeRs,
+  threeRsCloser,
+  vision,
+} from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Headquartered in Singapore, Riviera Marine Solutions is a niche advisory and sourcing house specialised in the Energy sector.',
+    'Built on decades of hands-on experience across the global energy sector, with deep roots in Oil & Gas and a growing presence in renewable energy.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About Us | Riviera Marine Solutions',
     description:
-      'Headquartered in Singapore, Riviera Marine Solutions is a niche advisory and sourcing house specialised in the Energy sector.',
+      'Built on decades of hands-on experience across the global energy sector, with deep roots in Oil & Gas and a growing presence in renewable energy.',
     url: '/about',
   },
 };
@@ -59,36 +69,23 @@ export default function AboutPage() {
               <ScrollReveal delay={100}>
                 <h1 className={`mt-4 text-4xl leading-tight md:text-5xl lg:text-6xl ${headingStyle}`}>
                   About Riviera Marine{' '}
-                  <span className="text-brass">Solutions.</span>
+                  <span className="text-navy">Solutions.</span>
                 </h1>
               </ScrollReveal>
               <ScrollReveal delay={200}>
-                <p className="mt-8 text-base leading-relaxed md:text-lg">
-                  Headquartered in Singapore, Riviera Marine Solutions is a{' '}
-                  <span className="font-semibold text-navy">
-                    niche advisory and sourcing house
-                  </span>{' '}
-                  specialised in the Energy sector. With a strong presence
-                  across Asia and Europe&mdash;most notably in{' '}
-                  <span className="font-semibold text-navy">
-                    Singapore and Paris, France
-                  </span>{' '}
-                  - we strive to add tangible value to your business,
-                  streamline project mobilisations, and foster meaningful
-                  industry connections.
+                <p className="mt-8 font-display text-xl font-bold uppercase tracking-[0.02em] text-navy md:text-2xl">
+                  {aboutLede}
                 </p>
-                <p className="mt-5 text-base leading-relaxed md:text-lg">
-                  Backed by decades of expertise in the Oil &amp; Gas industry,
-                  our dynamic and forward-thinking team brings deep industry
-                  knowledge and a vast global network. We work closely with
-                  Operators, EPCI Contractors, Vessel &amp; Tug Owners, and a
-                  diverse range of Installation Aids &amp; Marine Support
-                  Partners.
-                </p>
-                <p className="mt-5 text-base leading-relaxed md:text-lg">
-                  This extensive reach enables us to deliver tailored solutions
-                  that are both strategically informed and grounded in
-                  real-world industry connections.
+                {aboutParagraphs.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-5 text-base leading-relaxed md:text-lg"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                <p className="mt-8 text-base font-semibold text-navy md:text-lg">
+                  {aboutCloser}
                 </p>
               </ScrollReveal>
               <ScrollReveal delay={300}>
@@ -106,10 +103,10 @@ export default function AboutPage() {
             </div>
             <div className="relative lg:col-span-5">
               <ScrollReveal delay={200}>
-                {/* Offset brass hairline frame behind the photo */}
+                {/* Offset hairline frame behind the photo */}
                 <div className="relative">
                   <div
-                    className="absolute -right-4 -top-4 h-full w-full border border-brass"
+                    className="absolute -right-4 -top-4 h-full w-full border border-navy/25"
                     aria-hidden="true"
                   />
                   <div className="relative aspect-[3/4] overflow-hidden">
@@ -129,28 +126,64 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── 2. Brand Promise ────────────────────────────── */}
+      {/* ── 2. Vision & Mission ─────────────────────────── */}
       <SectionWrapper background="navy">
+        <ScrollReveal>
+          <span className="brass-rule mx-auto" aria-hidden="true" />
+          <p className="eyebrow mt-5 text-center">Where We Are Going</p>
+          <h2 className={`mt-4 text-center text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
+            Vision &amp; Mission.
+          </h2>
+        </ScrollReveal>
+        <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-0 md:divide-x md:divide-white/12">
+          <ScrollReveal delay={100} className="h-full">
+            <div className="h-full md:pr-10 lg:pr-14">
+              <h3 className={`text-2xl md:text-3xl ${headingStyle}`}>
+                Our Vision.
+              </h3>
+              <p className="mt-5 text-base leading-relaxed md:text-lg">{vision}</p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={200} className="h-full">
+            <div className="h-full md:pl-10 lg:pl-14">
+              <h3 className={`text-2xl md:text-3xl ${headingStyle}`}>
+                Our Mission.
+              </h3>
+              <p className="mt-5 text-base leading-relaxed md:text-lg">{mission}</p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </SectionWrapper>
+
+      {/* ── 2b. The Riviera 3Rs ─────────────────────────── */}
+      <SectionWrapper background="stone">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollReveal>
             <span className="brass-rule mx-auto" aria-hidden="true" />
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
+            <p className="eyebrow mt-5">
               What We Stand For
             </p>
           </ScrollReveal>
           <ScrollReveal delay={100}>
             <h2 className={`mt-6 text-3xl leading-snug md:text-4xl lg:text-5xl ${headingStyle}`}>
-              <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Reliability</span>,{' '}
-              <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Reactivity</span>, and{' '}
-              <span className="underline decoration-brass decoration-[3px] underline-offset-[0.3em]">Responsiveness</span>.
+              {threeRs.map((r, i) => (
+                <span key={r.word}>
+                  <span className="underline decoration-brass-deep decoration-[3px] underline-offset-[0.3em]">
+                    {r.word}
+                  </span>
+                  {i < threeRs.length - 1 ? ', ' : '.'}
+                </span>
+              ))}
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={200}>
-            <p className="mt-8 text-base leading-relaxed md:text-lg">
-              Partnering with Riviera Marine Solution means more than engaging
-              a niche advisory&mdash;it means entrusting a team that is fully
-              invested in your success, delivering solutions that drive
-              excellence and operational efficiency.
+            <div className="mt-8 space-y-3 text-base leading-relaxed md:text-lg">
+              {threeRs.map((r) => (
+                <p key={r.word}>{r.line}</p>
+              ))}
+            </div>
+            <p className="mt-8 font-display text-xl font-bold uppercase tracking-[0.02em] text-navy md:text-2xl">
+              {threeRsCloser}
             </p>
           </ScrollReveal>
         </div>
@@ -204,31 +237,36 @@ export default function AboutPage() {
         </ScrollReveal>
         <ScrollReveal delay={200}>
           <div className="mx-auto mt-8 grid max-w-3xl gap-6 sm:grid-cols-2">
-            <div className="border border-hairline bg-ivory p-6">
-              <div className="flex items-center gap-2">
-                <h3 className="font-display text-lg font-bold">Singapore</h3>
-                <span className="bg-navy px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-ivory">
-                  HQ
-                </span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-body)]">
-                The Gateway East, 152 Beach Road, #10-07,
-                <br />
-                Singapore 189720
-              </p>
-              <a
-                href="tel:+6588302558"
-                className="mt-2 inline-block text-sm font-semibold text-brass-deep hover:underline"
+            {offices.map((office) => (
+              <div
+                key={office.id}
+                className="border border-hairline bg-ivory p-6"
               >
-                +65 8830 2558
-              </a>
-            </div>
-            <div className="border border-hairline bg-ivory p-6">
-              <h3 className="font-display text-lg font-bold">Paris</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-body)]">
-                Paris, France
-              </p>
-            </div>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-display text-lg font-bold">
+                    {office.city}
+                  </h3>
+                  {office.id === 'singapore' && (
+                    <span className="bg-navy px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-ivory">
+                      HQ
+                    </span>
+                  )}
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-body)]">
+                  {office.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </p>
+                <a
+                  href={office.phoneHref}
+                  className="mt-2 inline-block text-sm font-semibold text-navy underline underline-offset-4 decoration-navy/30 hover:decoration-navy"
+                >
+                  {office.phone}
+                </a>
+              </div>
+            ))}
           </div>
         </ScrollReveal>
       </SectionWrapper>
@@ -240,7 +278,7 @@ export default function AboutPage() {
             <span className="brass-rule mx-auto" aria-hidden="true" />
             <h2 className={`mt-6 text-3xl md:text-4xl lg:text-5xl ${headingStyle}`}>
               Connect with Industry{' '}
-              <span className="text-brass">Experts.</span>
+              <span className="text-brass-deep">Experts.</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={100}>

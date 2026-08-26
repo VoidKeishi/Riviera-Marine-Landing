@@ -63,7 +63,7 @@ function StudyOutcome({ study, dense }: { study: CaseStudy; dense?: boolean }) {
     <div className={dense ? 'space-y-2.5' : 'space-y-3'}>
       {blocks.map((block) => (
         <div key={block.label}>
-          <p className="text-[10px] font-sans font-semibold uppercase tracking-wider text-brass-deep">
+          <p className="text-[10px] font-sans font-semibold uppercase tracking-wider text-navy">
             {block.label}
           </p>
           <p
@@ -212,7 +212,7 @@ export function CaseStudyExplorer({ studies }: CaseStudyExplorerProps) {
                           className={`h-2 w-2 flex-shrink-0 rounded-full transition-all duration-300 ${
                             isSelected
                               ? 'bg-navy shadow-[0_0_0_2px_rgba(184,148,90,0.35)]'
-                              : 'bg-brass/60'
+                              : 'bg-navy/40'
                           }`}
                         />
                         <span className="max-w-[200px] truncate">{study.title}</span>

@@ -13,8 +13,11 @@
   --color-navy-deep: #04111D; /* footer bottom bar, popup tips, deepest shadows */
 
   /* --- Brass family (accent #B8945A from client mood board) ---
-     Base brass fails AA for small text on ivory (~2.9:1) — restrict it to
-     rules, icons, stars and display-size words; small brass text uses brass-deep. */
+     Client brief (ColorSuggestion.png): brass is 3–5% of the page, accent ONLY.
+     It survives at: rules on navy bands, display accent words on navy, feedback
+     stars, the active nav underline, the 3Rs underline, the selected map marker
+     and the map HQ tag. Nowhere else. Base brass also fails AA for small text on
+     ivory (~2.9:1); any small brass text on light must use brass-deep. */
   --color-brass: #b8945a; /* rules, line icons, stars, display words; 5.9:1 on navy */
   --color-brass-deep: #85683c; /* small brass text on light — eyebrows, tracked links (AA) */
   --color-brass-light: #cba76b; /* hover step; on-navy link hovers */
@@ -25,8 +28,19 @@
   --color-sand: #e5e1d6; /* icon chips, deep panels, map loading bg */
   --color-hairline: #dad5c8; /* borders, horizontal/vertical dividers */
 
+  /* --- Brand mark only --- */
+  --color-brand-indigo: #10008F; /* the real logo's blue (ref/logo/1.png).
+     Brand mark only — never a UI colour, never a palette member. */
+
+  /* --- Channel triplets for translucent brand colours (map glows, rings) ---
+     Keeps rgb(... / a) values in sync with the hexes above. */
+  --rgb-navy: 7 26 43;
+  --rgb-brass: 184 148 90;
+  --rgb-brass-light: 203 167 107;
+
   /* --- Accent --- */
-  --color-star: var(--color-brass); /* Client Feedback rating stars */
+  --color-star: var(--color-brass); /* Client Feedback rating stars — one of the
+     few places brass survives the 3–5% accent budget. */
 
   /* --- Semantic text --- */
   --color-graphite: #33383d; /* body text (#33383D from client mood board) */
@@ -61,6 +75,7 @@
   --color-brass: var(--color-brass);
   --color-brass-deep: var(--color-brass-deep);
   --color-brass-light: var(--color-brass-light);
+  --color-brand-indigo: var(--color-brand-indigo);
   --color-ivory: var(--color-ivory);
   --color-stone: var(--color-stone);
   --color-sand: var(--color-sand);
@@ -95,23 +110,34 @@
    Utility Classes
    ============================================ */
 
-/* Mood-board signature: short brass bar above section headings.
+/* Mood-board signature: short bar above section headings.
+   Navy on light surfaces; brass only on navy bands — that split is what keeps
+   brass inside the client's 3–5% accent budget.
    Center with mx-auto at call sites when the heading is centered. */
 .brass-rule {
   display: block;
   width: 40px;
   height: 2px;
-  background: var(--color-brass);
+  background: var(--rule-color, var(--color-navy));
+}
+
+[data-surface="navy"] {
+  --rule-color: var(--color-brass);
 }
 
 /* Small uppercase tracked label above headings ("eyebrow").
-   On navy surfaces override with text-brass-light. */
+   Muted graphite, not brass — there are ~12 of these and they were the single
+   largest brass surface on the site. On navy bands it lightens automatically. */
 .eyebrow {
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--color-brass-deep);
+  color: var(--color-text-muted);
+}
+
+[data-surface="navy"] .eyebrow {
+  color: var(--color-text-on-dark-muted);
 }
 
 /* Tracked uppercase link style — "LEARN MORE →".
@@ -121,12 +147,31 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--color-brass-deep);
+  color: var(--color-navy);
 }
 
-/* Monochrome-toward-brass treatment for industrial photography. */
+[data-surface="navy"] .link-tracked {
+  color: var(--color-ivory);
+}
+
+/* Stat band cells are surface-agnostic — these flip them onto navy. */
+[data-surface="navy"] .stat-value {
+  color: var(--color-ivory);
+}
+
+[data-surface="navy"] .stat-unit {
+  color: var(--color-brass); /* sanctioned accent: brass reads well on navy */
+}
+
+[data-surface="navy"] .stat-label {
+  color: var(--color-text-on-dark-muted);
+}
+
+/* Monochrome-toward-navy treatment for industrial photography. The previous
+   sepia grade was a large brass surface on every photo on the site. */
 .img-duotone {
-  filter: grayscale(1) sepia(0.35) saturate(0.75) hue-rotate(-8deg) contrast(1.05);
+  filter: grayscale(1) sepia(0.4) saturate(1.1) hue-rotate(175deg) brightness(0.95)
+    contrast(1.08);
 }
 
 @keyframes fadeIn {
@@ -176,7 +221,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 2.5px solid rgba(184, 148, 90, 0.45);
+  border: 2.5px solid rgb(var(--rgb-navy) / 0.35);
   animation: rm-marker-pulse 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
@@ -185,7 +230,7 @@
   height: 20px;
   border-radius: 50%;
   background: var(--color-navy, #071A2B);
-  box-shadow: 0 0 0 4px rgba(184, 148, 90, 0.3), 0 0 24px 4px rgba(184, 148, 90, 0.35);
+  box-shadow: 0 0 0 4px rgb(var(--rgb-brass) / 0.3), 0 0 24px 4px rgb(var(--rgb-navy) / 0.22);
   position: relative;
   z-index: 2;
 }
@@ -225,28 +270,28 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(184, 148, 90, 0.3);
+  background: rgb(var(--rgb-navy) / 0.18);
   transition: all 300ms ease;
 }
 
 .rm-marker--region:hover .rm-marker__glow {
   transform: scale(1.5);
-  background: rgba(184, 148, 90, 0.4);
+  background: rgb(var(--rgb-navy) / 0.26);
 }
 
 .rm-marker__dot--region {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--color-brass, #b8945a);
-  box-shadow: 0 0 0 3px rgba(7, 26, 43, 0.12), 0 0 14px 2px rgba(184, 148, 90, 0.35);
+  background: var(--color-navy, #071A2B);
+  box-shadow: 0 0 0 3px rgb(var(--rgb-navy) / 0.12), 0 0 14px 2px rgb(var(--rgb-navy) / 0.28);
   position: relative;
   z-index: 2;
   transition: all 300ms ease;
 }
 
 .rm-marker--region:hover .rm-marker__dot--region {
-  box-shadow: 0 0 0 4px rgba(7, 26, 43, 0.18), 0 0 20px 4px rgba(184, 148, 90, 0.45);
+  box-shadow: 0 0 0 4px rgb(var(--rgb-navy) / 0.18), 0 0 20px 4px rgb(var(--rgb-navy) / 0.35);
   transform: scale(1.2);
 }
 
@@ -255,7 +300,7 @@
 .rm-popup .leaflet-popup-content-wrapper {
   background: rgba(7, 26, 43, 0.96);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(184, 148, 90, 0.35);
+  border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 10px;
   box-shadow: 0 12px 40px -8px rgba(4, 17, 29, 0.5);
   padding: 0;
@@ -306,8 +351,8 @@
 .rm-popup__hq-tag {
   font-size: 10px;
   font-weight: 700;
-  color: var(--color-brass-light, #cba76b);
-  background: rgba(184, 148, 90, 0.18);
+  color: var(--color-brass-light, #cba76b); /* HQ tag — sanctioned brass accent */
+  background: rgb(var(--rgb-brass) / 0.18);
   padding: 1px 6px;
   border-radius: 3px;
   letter-spacing: 0.3px;
@@ -316,7 +361,7 @@
 .rm-popup__label {
   font-size: 11px;
   font-weight: 500;
-  color: rgba(203, 167, 107, 0.9);
+  color: rgb(255 255 255 / 0.55);
   text-transform: uppercase;
   letter-spacing: 0.6px;
 }
@@ -365,29 +410,29 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(184, 148, 90, 0.3);
+  background: rgb(var(--rgb-navy) / 0.18);
   transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rm-cs-marker:hover .rm-cs-marker__glow {
   transform: scale(1.6);
-  background: rgba(184, 148, 90, 0.4);
+  background: rgb(var(--rgb-navy) / 0.26);
 }
 
 .rm-cs-marker__dot {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--color-brass, #b8945a);
-  box-shadow: 0 0 0 3px rgba(7, 26, 43, 0.12), 0 2px 8px 2px rgba(184, 148, 90, 0.25);
+  background: var(--color-navy, #071A2B);
+  box-shadow: 0 0 0 3px rgb(var(--rgb-navy) / 0.12), 0 2px 8px 2px rgb(var(--rgb-navy) / 0.2);
   position: relative;
   z-index: 2;
   transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rm-cs-marker:hover .rm-cs-marker__dot {
-  background: var(--color-navy, #071A2B);
-  box-shadow: 0 0 0 4px rgba(7, 26, 43, 0.18), 0 2px 14px 4px rgba(184, 148, 90, 0.45);
+  background: var(--color-navy-soft, #0E2A40);
+  box-shadow: 0 0 0 4px rgb(var(--rgb-navy) / 0.18), 0 2px 14px 4px rgb(var(--rgb-navy) / 0.35);
   transform: scale(1.15);
 }
 
@@ -398,7 +443,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 2px solid rgba(184, 148, 90, 0.5);
+  border: 2px solid rgb(var(--rgb-brass) / 0.5);
   animation: rm-cs-ring-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
@@ -406,7 +451,7 @@
   width: 18px;
   height: 18px;
   background: var(--color-navy, #071A2B);
-  box-shadow: 0 0 0 4px rgba(184, 148, 90, 0.3), 0 2px 16px 4px rgba(203, 167, 107, 0.5);
+  box-shadow: 0 0 0 4px rgb(var(--rgb-brass) / 0.3), 0 2px 16px 4px rgb(var(--rgb-brass-light) / 0.5);
 }
 
 @keyframes rm-cs-ring-pulse {
@@ -440,7 +485,7 @@
   transition: background 200ms ease;
 }
 .rm-cs-map .leaflet-control-zoom a:hover {
-  background: rgba(184, 148, 90, 0.12) !important;
+  background: rgb(var(--rgb-navy) / 0.07) !important;
 }
 
 /* ============================================

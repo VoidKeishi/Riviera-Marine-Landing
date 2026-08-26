@@ -54,6 +54,24 @@ const SUSTAINABILITY = [
   'Recyclable Components',
 ];
 
+/* Certification and rated-performance figures, verbatim from the Riviera
+   Strategy 2026 brief (p7, "IMPROVE / In Action"). */
+const CERTIFICATIONS = [
+  { value: 'IECEx · ATEX · ETL', label: 'Global certification' },
+  { value: 'Zone 1/2 · 21/22', label: 'Hazardous areas' },
+  { value: '50,000+ hrs', label: 'Rated life' },
+  { value: 'EPD', label: 'Environmental declaration' },
+  { value: 'IP66 / IP67', label: 'Certified' },
+  { value: 'IK10', label: 'Impact resistance' },
+];
+
+/* Riviera's own framing of the product line — Strategy 2026, p7. */
+const RIVIERA_PARAGRAPHS = [
+  'Riviera identified SafeGlo™ as a technology capable of improving how hazardous working environments are illuminated — combining certified safety, continuous illumination and a flexible design engineered for demanding operating conditions.',
+  'Designed for potentially explosive environments, SafeGlo™ replaces conventional point-source lighting with a continuous line of illumination — improving visibility across areas where traditional fixtures can be constrained by location, geometry or coverage.',
+  'Its flexible, durable construction supports installation across demanding and difficult-to-access environments, while a 50,000+ hour lifespan and environmental credentials contribute to a more efficient and sustainable approach over the product lifecycle. The underlying specification confirms the long-life design, energy efficiency and resistance to UV, solvents and saltwater.',
+];
+
 const CLOSING_BULLETS = [
   'Get a solution tailored to YOUR industry.',
   'Eliminate risk. Cut costs. Work smarter.',
@@ -306,6 +324,67 @@ export default function SafeGloPage() {
               ))}
             </ul>
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Represented by Riviera — Strategy 2026 framing + certification spec */}
+      <section className="py-16 md:py-24" style={{ backgroundColor: BLACK }}>
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+          <ScrollReveal>
+            <p
+              className="text-sm font-semibold uppercase tracking-[0.2em]"
+              style={{ color: GOLD }}
+            >
+              Represented by Riviera Marine Solutions
+            </p>
+            <h2 className="mt-4 max-w-3xl text-3xl font-bold text-white md:text-4xl">
+              When better technology changes the environment.
+            </h2>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
+            <ScrollReveal delay={100}>
+              <div className="space-y-4 text-lg leading-relaxed text-white/70">
+                {RIVIERA_PARAGRAPHS.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                ))}
+              </div>
+              <p className="mt-6 text-lg leading-relaxed text-white/70">
+                The difference is visible. A technology selected not because it
+                is new, but because it offers a better way to solve a real
+                operational challenge.
+              </p>
+              <p
+                className="mt-6 text-2xl font-bold"
+                style={{ color: GOLD }}
+              >
+                Technology with purpose. Improvement you can see.
+              </p>
+            </ScrollReveal>
+            <ScrollReveal delay={200}>
+              <dl className="grid grid-cols-1 gap-px bg-white/15 sm:grid-cols-2">
+                {CERTIFICATIONS.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="p-5"
+                    style={{ backgroundColor: BLACK }}
+                  >
+                    <dt className="sr-only">{spec.label}</dt>
+                    <dd>
+                      <span
+                        className="block text-xl font-bold leading-tight"
+                        style={{ color: GOLD }}
+                      >
+                        {spec.value}
+                      </span>
+                      <span className="mt-1 block text-sm uppercase tracking-[0.14em] text-white/55">
+                        {spec.label}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 

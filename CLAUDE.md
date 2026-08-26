@@ -20,11 +20,12 @@ Never invent copy. Verbatim quirks are kept deliberately (e.g. the stat label "E
 
 - **Next.js 16** with App Router, React 19, TypeScript (strict mode)
 - **Tailwind CSS v4** via `@tailwindcss/postcss` — uses `@theme inline` and `@layer base` (NOT the v3 `tailwind.config.js` pattern)
-- **Fonts**: Archivo (display/headings) + Inter (body/UI), loaded via `next/font/google` with CSS variables (`--font-archivo`, `--font-inter`). Archivo carries the `wdth` axis but **headlines are normal-width** (client feedback: Expanded was too wide) — only the `Wordmark` logotype uses `font-stretch-expanded`
+- **Fonts**: Archivo (display/headings) + Inter (body/UI), loaded via `next/font/google` with CSS variables (`--font-archivo`, `--font-inter`). **`wght` axis only** — the `wdth` axis was dropped once the typographic wordmark was replaced by the real logo image, and headlines are normal width (client feedback: Expanded was too wide)
 - **Maps**: Leaflet + react-leaflet (CARTO Positron tiles) for the Case Studies map — the feature the client specifically wants replicated
 - **Hero**: hand-rolled WebGL1 water-ripple simulation (no library) — see `water-ripple-engine.ts`
 - **Path alias**: `@/*` maps to `./src/*`
 - **No backend** — static site, contact form uses a setTimeout mock until a form service is wired
+- **Shared copy**: `src/content/site.ts` holds every string that appears on more than one page (About block, Vision/Mission, the 3Rs, both office addresses, the closing CTA body). Edit copy there, not in the page files
 
 ## Commands
 
@@ -94,7 +95,7 @@ The `header.tsx` server wrapper imports `HeaderClient` to keep the boundary clea
 
 ### Styling System
 
-All brand colors and motion tokens are defined as **CSS custom properties** in `globals.css :root` and mapped to Tailwind via `@theme inline` (so `bg-navy`, `text-brass-deep`, `border-hairline` are real utilities). Theme = **"Navy & Brass"** (see `DESIGN_GUIDELINE.md`): warm-white (ivory `#F7F6F2`) dominant, deep-navy `#071A2B` full-bleed bands, muted-brass `#B8945A` as a restrained detail accent, graphite `#33383D` body text. **Brass small-text on light always uses `brass-deep #85683C`** (base brass fails AA at small sizes on ivory). Everything is square-cornered (`rounded-none`); headlines are Archivo (normal width — client rejected Expanded as too wide) uppercase with trailing periods, `tracking-[0.02em]`; `font-stretch-expanded` survives only in the `Wordmark` logotype. Utilities: `.brass-rule`, `.eyebrow`, `.link-tracked`, `.img-duotone`. Navy sections set `data-surface="navy"` (via `SectionWrapper`) which flips heading colors. The **Safe Glo** page keeps its own **black / metallic-gold / white** sub-palette, scoped to that route only.
+All brand colors and motion tokens are defined as **CSS custom properties** in `globals.css :root` and mapped to Tailwind via `@theme inline` (so `bg-navy`, `text-brass-deep`, `border-hairline` are real utilities). Theme = **"Navy & Brass"** (see `DESIGN_GUIDELINE.md`). The client's colour-proportion table (`ref/ColorSuggestion.png`, Aug 2026) governs the balance: **Navy `#071A2B` 55–65% (the primary brand colour, not just an accent band), Warm White `#F7F6F2` 25–35%, Graphite `#33383D` 5–10% (body copy), Muted Brass `#B8945A` 3–5% — accent only.** The client's note: *"the gold/brass is too much as that is the color of safeglo brand."* Navy is the dominant surface; brass survives only as thin rules on navy, the two display accent words, feedback stars, the header active-link underline, the 3Rs underlines, and the selected map marker. **Brass small-text on light always uses `brass-deep #85683C`** (base brass fails AA at small sizes on ivory). Everything is square-cornered (`rounded-none`); headlines are Archivo (normal width — client rejected Expanded as too wide) uppercase with trailing periods, `tracking-[0.02em]`. `.brass-rule` is surface-aware: navy on light, brass on `data-surface="navy"`. Utilities: `.brass-rule`, `.eyebrow`, `.link-tracked`, `.img-duotone`. Navy sections set `data-surface="navy"` (via `SectionWrapper`) which flips heading colors. The **Safe Glo** page keeps its own **black / metallic-gold / white** sub-palette, scoped to that route only.
 
 **Important**: Base styles (`body`, headings) are in `@layer base {}` so Tailwind utility classes (e.g. `text-white` on dark sections) properly override them. In Tailwind v4, unlayered styles beat all layered styles.
 
@@ -139,10 +140,10 @@ The three services map to the Strategy 2026 pillars (used on Home and Our Servic
 ## Brand Quick Reference
 
 - **Theme**: "Navy & Brass" — editorial-industrial, warm-white dominant, must NOT resemble Riviera Energy. Palette from the client's mood board: Deep Riviera Navy `#071A2B` (the hex printed on the mood board — client confirmed 2026-08-13 this exact value is canonical; do NOT use the board's rendered pixel value `#021423`, that was tried and rejected), Warm White `#F7F6F2`, Muted Brass `#B8945A` (restrained accent; `brass-deep #85683C` for small text on light), Graphite `#33383D`. All usage flows through the tokens in `globals.css`. **Brass feedback stars** (supersedes the earlier yellow-star spec)
-- **Brand mark**: text `Wordmark` component (Archivo Expanded "RIVIERA" + brass "MARINE SOLUTIONS") — the old dark-on-white `logo.png` is kept for JSON-LD/OG only
-- **Brand promise**: "Reliability, Reactivity, and Responsiveness." (Strategy 2026 variant: "Reliable. Resourceful. Responsive.")
+- **Brand mark**: the **real client logo** (`ref/logo/1.png`), shipped as `public/logo-riviera.png` (indigo `#10008F`, for light surfaces) and `public/logo-riviera-light.png` (warm white, for navy/photo). `Wordmark.tsx` is now just a `next/image` picking between them via `tone`. Indigo is a **mark-only** token (`--color-brand-indigo`) — never a UI colour. `public/logo-riviera-qr.png` is the QR variant: **archived, never rendered**. Favicon and OG art derive from the same artwork
+- **Brand promise**: the **Riviera 3Rs** — RESOURCEFUL, RESPONSIVE, RELIABLE. *"Resourceful in how we approach a challenge. Responsive in how we move. Reliable in how we deliver."* + *"Give Riviera the problem. We will find a way."* (supersedes the live site's "Reliability, Reactivity, and Responsiveness.")
 - **Hero headline / tagline**: "Mobilising Success, Together." ("TOGETHER." in brass; replaces "Your Gateway to the Energy Industry")
-- **Pillars**: SOLVE. / GROW. / IMPROVE. — the framing for the three services
+- **Pillars**: SOLVE. *"Complex challenge. Precise answer."* / GROW. *"Connections with purpose. Opportunities with value."* / IMPROVE. *"Advanced technology. Real-world impact."* — each with an "In Action" case study on `/our-services`
 - **Safe Glo sub-palette** (scoped to `/safe-glo`): Near-black `#0D0D0D` + metallic gold `#DAB866` (measured from safeglolight.com computed styles) + white; type = Barlow Condensed (route-scoped via `next/font`)
 - **Tone**: Professional, industry-expert, reliable. Concise, specific claims.
 
